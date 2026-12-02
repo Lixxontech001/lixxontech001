@@ -1,133 +1,71 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Check, Calendar, Briefcase, Info } from "lucide-react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { ArrowUpRight, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { Project } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
-type Props = {
-  project: Project | null;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-};
+type Props = { project: Project | null; open: boolean; onOpenChange: (open: boolean) => void };
 
 const ProjectDialog = ({ project, open, onOpenChange }: Props) => {
   const reduced = useReducedMotion();
-
   if (!project) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl p-0 overflow-hidden max-h-[90vh] overflow-y-auto sm:rounded-2xl border-border">
-        <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
-          <motion.img
-            initial={{ scale: reduced ? 1 : 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-            src={project.img}
-            alt={`${project.title} preview`}
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-md border-border bg-background p-0">
+        <div className="blueprint-grid border-b border-border px-6 py-8 sm:px-8">
+          <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+            <span>Portfolio project</span><span aria-hidden="true">·</span><span>{project.year}</span><span aria-hidden="true">·</span><span>{project.role}</span>
+          </div>
+          <DialogHeader className="text-left">
+            <DialogTitle className="font-display text-2xl font-semibold sm:text-3xl">{project.title}</DialogTitle>
+            <DialogDescription className="max-w-2xl text-sm leading-6 text-muted-foreground">{project.summary}</DialogDescription>
+          </DialogHeader>
         </div>
 
-        <div className="p-6 sm:p-8">
-          <DialogHeader className="text-left space-y-2">
-            <div className="flex items-center gap-2 mono text-[10.5px] uppercase tracking-widest text-muted-foreground">
-              <Calendar size={12} /> {project.year}
-              <span className="opacity-40">·</span>
-              <Briefcase size={12} /> {project.role}
-            </div>
-            <DialogTitle className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-              {project.title}
-            </DialogTitle>
-            <DialogDescription className="text-base text-muted-foreground leading-relaxed">
-              {project.tagline}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="mt-6">
-            <p className="text-sm leading-relaxed text-foreground/80">{project.longDescription}</p>
-          </div>
-
-          <div className="mt-7">
-            <div className="mono text-[10.5px] uppercase tracking-widest text-primary mb-3">// Highlights</div>
-            <ul className="grid sm:grid-cols-2 gap-2.5">
-              {project.highlights.map((h, i) => (
-                <motion.li
-                  key={h}
-                  initial={{ opacity: 0, x: reduced ? 0 : -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: reduced ? 0 : 0.35, delay: reduced ? 0 : i * 0.05 }}
-                  className="flex items-start gap-2.5 text-sm"
-                >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  <span className="text-foreground/80">{h}</span>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-7">
-            <div className="mono text-[10.5px] uppercase tracking-widest text-primary mb-3">// Tech Stack</div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tech.map((t) => (
-                <span
-                  key={t}
-                  className="mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-secondary text-foreground/70 border border-border"
-                >
-                  {t}
-                </span>
+        <div className="space-y-8 px-6 py-7 sm:px-8">
+          <section>
+            <h3 className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Problem</h3>
+            <p className="text-sm leading-6 text-foreground/85">{project.problem}</p>
+          </section>
+          <section>
+            <h3 className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">System architecture</h3>
+            <p className="text-sm leading-6 text-foreground/85">{project.architecture}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {project.flow.map((node, index) => (
+                <div key={node} className="flex items-center gap-2">
+                  <span className="border border-border bg-card px-2.5 py-2 text-xs text-foreground">{node}</span>
+                  {index < project.flow.length - 1 && <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">→</span>}
+                </div>
               ))}
             </div>
+          </section>
+          <div className="grid gap-8 sm:grid-cols-2">
+            <section>
+              <h3 className="mb-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Engineering decisions</h3>
+              <ul className="space-y-2">
+                {project.decisions.map((item, index) => (
+                  <motion.li key={item} initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.16, delay: reduced ? 0 : index * 0.025 }} className="flex gap-2 text-sm leading-5 text-foreground/80">
+                    <span className="font-mono text-[10px] text-muted-foreground">0{index + 1}</span>{item}
+                  </motion.li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3 className="mb-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Security and reliability</h3>
+              <ul className="space-y-2">
+                {project.reliability.map((item) => <li key={item} className="flex gap-2 text-sm leading-5 text-foreground/80"><span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />{item}</li>)}
+              </ul>
+            </section>
           </div>
-
-          {project.isDemoPlaceholder && (
-            <div className="mt-7 flex items-start gap-2.5 rounded-xl border border-border bg-secondary/60 p-3.5 text-xs text-muted-foreground">
-              <Info size={14} className="mt-0.5 text-primary shrink-0" />
-              <span>
-                Live demo is a placeholder that looks just like the project. The deployed client build is private. Request a walkthrough via the contact form.
-              </span>
-            </div>
-          )}
-
-          <div className="mt-8 flex flex-wrap gap-2 border-t border-border pt-6">
-            <Button asChild variant="primary" size="sm" aria-disabled={project.isDemoPlaceholder}>
-              <a
-                href={project.demo}
-                target={project.isDemoPlaceholder ? undefined : "_blank"}
-                rel="noreferrer noopener"
-                onClick={(e) => {
-                  if (project.isDemoPlaceholder) e.preventDefault();
-                }}
-                aria-label={`Live demo of ${project.title}`}
-              >
-                <ExternalLink size={14} /> Live Demo
-              </a>
-            </Button>
-            <Button asChild variant="ghostLine" size="sm">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`GitHub repository for ${project.title}`}
-              >
-                <Github size={14} /> GitHub
-              </a>
-            </Button>
-            <Button asChild variant="glass" size="sm" className="ml-auto">
-              <a href="#contact" onClick={() => onOpenChange(false)}>
-                Discuss a similar project
-              </a>
-            </Button>
+          <section>
+            <h3 className="mb-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Technology</h3>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-foreground/85">{project.tech.map((item) => <span key={item}>{item}</span>)}</div>
+          </section>
+          <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+            <Button asChild variant="outline" size="sm"><a href="https://github.com/lixxontech001" target="_blank" rel="noreferrer noopener"><Github size={14} /> GitHub profile</a></Button>
+            <Button asChild variant="default" size="sm"><a href="#contact" onClick={() => onOpenChange(false)}>Request a live walkthrough <ArrowUpRight size={14} /></a></Button>
           </div>
         </div>
       </DialogContent>

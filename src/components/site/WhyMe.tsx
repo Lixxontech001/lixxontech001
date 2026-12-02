@@ -1,53 +1,54 @@
 import { motion } from "framer-motion";
-import { Database, Layers, Zap, ShieldCheck, Code2, MessageSquare, Cpu, Search } from "lucide-react";
-
-const reasons = [
-  { icon: Database, title: "Django Depth", desc: "The ORM, DRF, Celery, Channels and migrations are where I spend most of my time. I model data first and let the API follow." },
-  { icon: Layers, title: "Full Stack Delivery", desc: "One developer for the backend, the React frontend, the database and the deploy. Nothing gets lost between handoffs." },
-  { icon: Cpu, title: "AI Augmented Development", desc: "I use AI coding tools heavily to move fast on boilerplate, tests and refactors. Architecture, data modelling and code review stay mine. You get the speed and still get a codebase someone thought about." },
-  { icon: Zap, title: "Fast, Scoped Iteration", desc: "Small slices shipped to a staging URL every few days, so you steer the build while it is still cheap to change direction." },
-  { icon: ShieldCheck, title: "Security Minded", desc: "Studying Cybersecurity at LAUTECH shapes how I handle auth, permissions, secrets and audit trails. Secure defaults, not afterthoughts." },
-  { icon: Code2, title: "Readable Code", desc: "PEP8, type hints, tests on the logic that matters, and a README that lets the next developer start on day one." },
-  { icon: Search, title: "Honest Scoping", desc: "If something is outside what I have done before, I tell you before we start rather than learning quietly on your budget." },
-  { icon: MessageSquare, title: "Clear Communication", desc: "Written updates, short recorded walkthroughs, and deadlines I actually believe in when I give them." },
-];
-
+import { engineeringStandards, technicalStack } from "@/content/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const WhyMe = () => {
+  const reduced = useReducedMotion();
+
   return (
-    <section id="why" className="relative py-24 md:py-32">
+    <section id="standards" className="section-anchor border-b border-border py-20 sm:py-24">
       <div className="container">
-        <div className="max-w-2xl mb-14">
-          <div className="mono text-xs text-primary mb-4 tracking-widest uppercase">// Why Work With Me</div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-            Engineered for trust, <span className="text-gradient-primary">built to last</span>.
-          </h2>
+        <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div>
+            <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Engineering standards</div>
+            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Built for maintainability, not demo day.</h2>
+          </div>
+          <p className="max-w-lg text-sm leading-6 text-muted-foreground">A small set of practices keeps each build understandable, reviewable, and ready for its next change.</p>
         </div>
 
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reasons.map((r, i) => (
+        <div className="grid border-l border-t border-border sm:grid-cols-2">
+          {engineeringStandards.map((item, index) => (
             <motion.article
-              key={r.title}
-              initial={{ opacity: 0, y: 24 }}
+              key={item.number}
+              initial={reduced ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.55, delay: i * 0.07 }}
-              className="group glass rounded-2xl p-7 card-hover relative overflow-hidden"
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: reduced ? 0 : 0.22, delay: reduced ? 0 : index * 0.035, ease: "easeOut" }}
+              className="min-h-[190px] border-b border-r border-border p-6 sm:p-8"
             >
-              <div className="absolute -top-20 -right-20 h-40 w-40 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <span className="absolute top-4 right-5 mono text-[10px] uppercase tracking-widest text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
-              <div className="relative">
-                <div className="h-11 w-11 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-110">
-                  <r.icon size={20} strokeWidth={1.6} />
-                </div>
-                <h3 className="font-display text-lg font-semibold tracking-tight">{r.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-2">{r.desc}</p>
+              <div className="mb-8 flex items-center justify-between">
+                <span className="font-mono text-[10px] tracking-wider text-muted-foreground">{item.number}</span>
+                <span className="h-px w-9 bg-border" />
               </div>
-              <div className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-700" />
+              <h3 className="font-display text-xl font-semibold">{item.title}</h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{item.description}</p>
             </motion.article>
           ))}
+        </div>
 
+        <div className="mt-14 border-t border-border">
+          <div className="flex flex-col gap-2 border-b border-border py-5 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="font-display text-xl font-semibold">Technical stack</h3>
+            <p className="text-sm text-muted-foreground">Tools selected to fit the system, not a checklist.</p>
+          </div>
+          {technicalStack.map((row) => (
+            <div key={row.label} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[220px_1fr] sm:gap-6">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{row.label}</div>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-foreground/85">
+                {row.items.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

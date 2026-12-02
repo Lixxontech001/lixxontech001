@@ -1,60 +1,43 @@
 import { useEffect } from "react";
-import { site, projects } from "@/content/site";
+import { projects, site } from "@/content/site";
 
-/**
- * Injects sitewide SEO meta, OpenGraph, Twitter, and JSON-LD tags.
- * Mounted once from the page; cleans up on unmount.
- */
 const SEO = () => {
   useEffect(() => {
     const title = `${site.brand} | ${site.role}`;
-    const description = `${site.owner}. ${site.tagline} Available for freelance Django and React engagements.`;
-    const url = typeof window !== "undefined" ? window.location.origin : "/";
-
+    const description = `${site.owner} builds Django backends, React interfaces, APIs, and internal tools with a focus on maintainable systems and secure foundations.`;
+    const url = window.location.origin;
     document.title = title;
     document.documentElement.lang = "en";
 
-    const tags: Array<{ selector: string; attrs: Record<string, string> }> = [
-      { selector: 'meta[name="description"]', attrs: { name: "description", content: description } },
-      { selector: 'meta[name="author"]', attrs: { name: "author", content: `${site.owner} · ${site.brand}` } },
-      { selector: 'meta[name="theme-color"]', attrs: { name: "theme-color", content: "#0A192F" } },
-      { selector: 'meta[property="og:title"]', attrs: { property: "og:title", content: title } },
-      { selector: 'meta[property="og:description"]', attrs: { property: "og:description", content: description } },
-      { selector: 'meta[property="og:type"]', attrs: { property: "og:type", content: "website" } },
-      { selector: 'meta[property="og:url"]', attrs: { property: "og:url", content: url } },
-      { selector: 'meta[property="og:site_name"]', attrs: { property: "og:site_name", content: site.brand } },
-      { selector: 'meta[name="twitter:card"]', attrs: { name: "twitter:card", content: "summary_large_image" } },
-      { selector: 'meta[name="twitter:title"]', attrs: { name: "twitter:title", content: title } },
-      { selector: 'meta[name="twitter:description"]', attrs: { name: "twitter:description", content: description } },
-    ];
-
-    const created: HTMLElement[] = [];
-    tags.forEach(({ selector, attrs }) => {
-      let el = document.head.querySelector<HTMLMetaElement>(selector);
-      if (!el) {
-        el = document.createElement("meta");
-        Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
-        document.head.appendChild(el);
-        created.push(el);
+    const setMeta = (selector: string, attrs: Record<string, string>) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement("meta");
+        Object.entries(attrs).forEach(([key, value]) => element?.setAttribute(key, value));
+        document.head.appendChild(element);
       } else {
-        Object.entries(attrs).forEach(([k, v]) => el!.setAttribute(k, v));
+        Object.entries(attrs).forEach(([key, value]) => element?.setAttribute(key, value));
       }
-    });
+    };
 
-    // Canonical
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-      created.push(canonical);
-    }
-    canonical.href = "/";
+    setMeta('meta[name="description"]', { name: "description", content: description });
+    setMeta('meta[name="author"]', { name: "author", content: `${site.owner}, ${site.brand}` });
+    setMeta('meta[name="theme-color"]', { name: "theme-color", content: "#09090B" });
+    setMeta('meta[property="og:title"]', { property: "og:title", content: title });
+    setMeta('meta[property="og:description"]', { property: "og:description", content: description });
+    setMeta('meta[property="og:type"]', { property: "og:type", content: "website" });
+    setMeta('meta[property="og:url"]', { property: "og:url", content: url });
+    setMeta('meta[property="og:site_name"]', { property: "og:site_name", content: site.brand });
+    setMeta('meta[name="twitter:card"]', { name: "twitter:card", content: "summary" });
+    setMeta('meta[name="twitter:title"]', { name: "twitter:title", content: title });
+    setMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
 
-    // JSON-LD
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.text = JSON.stringify({
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = url;
+
+    const schema = document.createElement("script");
+    schema.type = "application/ld+json";
+    schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
         {
@@ -66,34 +49,25 @@ const SEO = () => {
           worksFor: { "@type": "Organization", name: site.brand },
           sameAs: [site.github, site.linkedin].filter(Boolean),
         },
-        {
-          "@type": "WebSite",
-          name: site.brand,
-          url,
-          description,
-        },
+        { "@type": "WebSite", name: site.brand, url, description },
         {
           "@type": "ItemList",
-          name: "Selected Work",
-          itemListElement: projects.map((p, i) => ({
+          name: "Selected portfolio projects",
+          itemListElement: projects.map((project, index) => ({
             "@type": "ListItem",
-            position: i + 1,
+            position: index + 1,
             item: {
               "@type": "CreativeWork",
-              name: p.title,
-              description: p.description,
-              keywords: p.tech.join(", "),
+              name: project.title,
+              description: project.summary,
+              keywords: project.tech.join(", "),
             },
           })),
         },
       ],
     });
-    document.head.appendChild(ld);
-    created.push(ld);
-
-    return () => {
-      created.forEach((el) => el.parentNode?.removeChild(el));
-    };
+    document.head.appendChild(schema);
+    return () => schema.remove();
   }, []);
 
   return null;

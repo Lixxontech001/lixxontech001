@@ -1,40 +1,25 @@
 import { motion } from "framer-motion";
 import { process } from "@/content/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const Process = () => {
-  return (
-    <section id="process" className="relative py-24 md:py-32 surface-muted">
-      <div className="container">
-        <div className="max-w-2xl mb-14">
-          <div className="mono text-xs text-primary mb-4 tracking-widest uppercase">// How We'll Work</div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-            A calm, predictable <span className="text-gradient-primary">delivery process</span>.
-          </h2>
-          <p className="mt-5 text-muted-foreground text-lg">
-            No surprises, no scope creep. Just clear milestones, frequent demos, and code you own from commit one.
+  const reduced = useReducedMotion();
 
-          </p>
+  return (
+    <section id="process" className="section-anchor border-b border-border py-20 sm:py-24">
+      <div className="container">
+        <div className="mb-12 max-w-3xl">
+          <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Execution process</div>
+          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Predictable engineering, clear checkpoints.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">A shared view of scope, decisions, and progress from the first conversation through handover.</p>
         </div>
 
-        <div className="relative grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="hidden lg:block absolute top-12 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
-          {process.map((p, i) => (
-            <motion.article
-              key={p.step}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative glass rounded-2xl p-6 card-hover"
-            >
-              <div className="relative flex items-center justify-between mb-5">
-                <span className="font-display text-3xl font-bold text-gradient-primary">{p.step}</span>
-                <span className="mono text-[10px] uppercase tracking-widest text-primary bg-primary/10 px-2 py-1 rounded-full border border-primary/20">
-                  {p.days}
-                </span>
-              </div>
-              <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
-              <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{p.desc}</p>
+        <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+          {process.map((item, index) => (
+            <motion.article key={item.step} initial={reduced ? false : { opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : index * 0.035 }} className="min-h-[220px] border-b border-r border-border p-5 sm:p-6">
+              <div className="mb-10 flex items-center justify-between"><span className="font-mono text-[11px] tracking-wider text-muted-foreground">{item.step}</span><span className="h-px w-8 bg-border" /></div>
+              <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
             </motion.article>
           ))}
         </div>

@@ -1,141 +1,53 @@
 import { motion } from "framer-motion";
-import { GraduationCap, MapPin, Briefcase, Sparkles } from "lucide-react";
+import { GraduationCap, MapPin } from "lucide-react";
 import portrait from "@/assets/about-portrait.jpg";
-
-const timeline = [
-  { year: "2025", title: "Lixxon_Tech", desc: "Freelance Django and React development for founders and small teams." },
-  { year: "2025", title: "B.Tech Cybersecurity · LAUTECH", desc: "Studying Cybersecurity, which shapes how I handle auth, permissions and audit trails." },
-];
-
+import { site } from "@/content/site";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const About = () => {
+  const reduced = useReducedMotion();
+
   return (
-    <section id="about" className="relative py-24 md:py-32 surface-muted overflow-hidden">
-      <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-      <div className="container">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7 }}
-            className="relative lg:sticky lg:top-28"
-          >
-            <div className="relative rounded-2xl overflow-hidden aspect-[4/5] border border-border shadow-elevated shimmer-border">
-              <img
-                src={portrait}
-                alt="Olatoyosi Ridwan, founder of Lixxon Tech"
-                width={1024}
-                height={1280}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+    <section id="about" className="section-anchor border-b border-border bg-card py-20 sm:py-24">
+      <div className="container grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <motion.aside initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: reduced ? 0 : 0.25 }} className="max-w-md">
+          <div className="overflow-hidden rounded-md border border-border bg-background">
+            <div className="aspect-[4/4.5] overflow-hidden">
+              <img src={portrait} alt="Olatoyosi Ridwan" width={1024} height={1280} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="absolute -bottom-5 -right-5 glass-strong rounded-xl px-5 py-3 hidden md:block"
-            >
-              <div className="mono text-[10px] uppercase tracking-widest text-muted-foreground">Based in</div>
-              <div className="font-semibold">Nigeria · Remote worldwide</div>
-            </motion.div>
-
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="glass rounded-xl p-3 flex items-center gap-2.5">
-                <MapPin size={16} className="text-primary" />
-                <span className="text-xs">Remote · Global</span>
-              </div>
-              <div className="glass rounded-xl p-3 flex items-center gap-2.5">
-                <GraduationCap size={16} className="text-primary" />
-                <span className="text-xs">LAUTECH · Cybersecurity student</span>
+            <div className="border-t border-border p-5">
+              <div className="font-display text-xl font-semibold">{site.owner}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{site.role}</div>
+              <div className="mt-5 space-y-3 border-t border-border pt-4">
+                <div className="flex items-start gap-3 text-sm text-muted-foreground"><MapPin size={15} className="mt-0.5 shrink-0" />{site.location}</div>
+                <div className="flex items-start gap-3 text-sm text-muted-foreground"><GraduationCap size={15} className="mt-0.5 shrink-0" />B.Tech Cybersecurity student at LAUTECH</div>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </motion.aside>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            <div className="mono text-xs text-primary mb-4 tracking-widest uppercase">// About Me</div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-              A developer who tells you <span className="text-gradient-primary">how it actually works</span>.
-            </h2>
-            <p className="mt-8 text-muted-foreground text-lg leading-relaxed">
-              I'm <span className="text-foreground font-medium">Olatoyosi Ridwan</span>, a Django and React
-              developer working under the name <span className="text-foreground font-medium">Lixxon_Tech</span>,
-              and a B.Tech Cybersecurity student at LAUTECH. I build full stack web applications: the data model,
-              the API, the background jobs, the interface, and the deploy.
-            </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              The work in my portfolio is self directed and freelance. These are real, working systems I designed
-              and wrote, not enterprise products with millions of users, and I would rather say that plainly than
-              inflate it. What they do show is how I think: clean schemas, predictable APIs, permissions modelled
-              properly, and interfaces that are pleasant to actually use.
-            </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              I use AI coding tools heavily and I am open about it. They accelerate boilerplate, tests and refactors.
-              Every architectural decision, data model and security boundary is still mine, and I review every line
-              that ships. That combination is why I can move quickly without leaving you a codebase nobody understands.
-            </p>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              My Cybersecurity coursework shows up in how I handle authentication, role based access, secrets and
-              audit logging. If you want to see the reasoning behind any of it, ask and I will walk you through the code.
-            </p>
-
-            <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { k: "Focus", v: "Django" },
-                { k: "Frontend", v: "React" },
-                { k: "Studying", v: "LAUTECH" },
-                { k: "Based", v: "Nigeria" },
-              ].map((s) => (
-                <div key={s.k} className="glass rounded-xl p-4 text-center">
-                  <div className="mono text-[10px] uppercase tracking-widest text-muted-foreground">{s.k}</div>
-                  <div className="font-display text-xl md:text-2xl font-bold mt-1 text-gradient-primary">{s.v}</div>
-                </div>
-              ))}
-            </div>
-
-
-
-             {/* Timeline */}
-            {/* <div className="mt-14">
-              <div className="mono text-xs text-primary mb-6 tracking-widest uppercase flex items-center gap-2">
-                <Briefcase size={12} /> Journey
+        <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: reduced ? 0 : 0.25, delay: reduced ? 0 : 0.04 }}>
+          <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">About Olatoyosi Ridwan</div>
+          <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Built by a developer who cares how systems hold up.</h2>
+          <div className="mt-7 max-w-3xl space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
+            <p>I’m Olatoyosi Ridwan, working as Lixxon Tech while completing a B.Tech in Cybersecurity at Ladoke Akintola University of Technology. I focus on Django backends, custom internal tools, APIs, and React interfaces.</p>
+            <p>My cybersecurity studies shape how I approach authentication, permission boundaries, input validation, and audit records. These are part of the system design, not last minute additions.</p>
+            <p>The projects shown here are portfolio builds and freelance work. I work directly with founders and teams, explain tradeoffs clearly, and keep the code and handover understandable.</p>
+          </div>
+          <div className="mt-9 grid max-w-2xl grid-cols-2 border-l border-t border-border sm:grid-cols-4">
+            {[
+              { label: "Backend", value: "Django" },
+              { label: "Interface", value: "React" },
+              { label: "Study", value: "LAUTECH" },
+              { label: "Base", value: "Nigeria" },
+            ].map((item) => (
+              <div key={item.label} className="border-b border-r border-border p-3 sm:p-4">
+                <div className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">{item.label}</div>
+                <div className="mt-2 text-sm font-medium text-foreground">{item.value}</div>
               </div>
-              <ol className="relative border-l-2 border-border space-y-7 pl-6">
-                {timeline.map((t, i) => (
-                  <motion.li
-                    key={t.year}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                    className="relative"
-                  >
-                    <span className="absolute -left-[34px] top-1.5 h-4 w-4 rounded-full bg-primary shadow-glow border-2 border-background" />
-                    <div className="mono text-[10px] uppercase tracking-widest text-primary mb-1">{t.year}</div>
-                    <div className="font-display font-semibold">{t.title}</div>
-                    <div className="text-sm text-muted-foreground mt-1 leading-relaxed">{t.desc}</div>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>  */}
-
-            <div className="mt-10 glass rounded-2xl p-5 flex items-start gap-3">
-              <Sparkles size={18} className="text-primary mt-0.5 shrink-0" />
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                <span className="text-foreground font-medium">Taking on a small number of projects in 2025.</span>{" "}
-                If you have a real problem and a realistic budget, tell me about it and I will tell you honestly whether I am the right fit.
-              </p>
-            </div>
-          </motion.div>
-        </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

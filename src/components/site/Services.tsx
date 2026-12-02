@@ -1,94 +1,65 @@
 import { motion } from "framer-motion";
-import {
-  LayoutGrid, Code2, ShoppingBag, BarChart3, Globe2, Wrench, Bug, Cloud, Sparkles, Check, ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/content/site";
-import { Button } from "@/components/ui/button";
-
-const icons = [LayoutGrid, Code2, ShoppingBag, BarChart3, Sparkles, Globe2, Wrench, Cloud, Bug];
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const Services = () => {
-  return (
-    <section id="services" className="relative py-24 md:py-32">
-      <div className="absolute inset-0 -z-10 opacity-60" style={{ background: "var(--gradient-radial)" }} />
-      <div className="container">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
-          <div className="max-w-2xl">
-            <div className="mono text-xs text-primary mb-4 tracking-widest uppercase">// What I Build</div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
-              Production grade <span className="text-gradient-primary">software</span>.
-            </h2>
-          </div>
-          <p className="text-muted-foreground max-w-sm">
-            Ten service tracks, one engineer, end to end ownership. Pick a starting point and I'll scope the rest with you on a free 30 min call on in the conversation.
-          </p>
+  const reduced = useReducedMotion();
 
+  const selectTrack = (title: string) => {
+    window.dispatchEvent(new CustomEvent("lixxon:select-track", { detail: title }));
+  };
+
+  return (
+    <section id="capabilities" className="section-anchor border-b border-border py-20 sm:py-24">
+      <div className="container">
+        <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div>
+            <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Capabilities</div>
+            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Systems, tools, and infrastructure engineered end to end.</h2>
+          </div>
+          <p className="max-w-lg text-sm leading-6 text-muted-foreground">Five focused tracks. Each engagement starts with a written scope and milestone plan.</p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <motion.article
-                key={s.title}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative glass rounded-2xl p-7 card-hover overflow-hidden flex flex-col"
-              >
-                <div className="absolute -top-24 -right-24 h-48 w-48 rounded-full bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <div className="relative flex items-start justify-between mb-5">
-                  <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-300">
-                    <Icon size={20} strokeWidth={1.7} />
-                  </div>
-                  <span className="mono text-[10px] uppercase tracking-widest text-muted-foreground">0{i + 1}</span>
-                </div>
-
-                <h3 className="font-display text-xl font-semibold tracking-tight">{s.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mt-2.5">{s.desc}</p>
-
-                <ul className="mt-5 space-y-2">
-                  {s.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-[13px] text-foreground/80">
-                      <span className="h-4 w-4 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center">
-                        <Check size={10} strokeWidth={3} />
-                      </span>
-                      {f}
+        <div className="border-t border-border">
+          {services.map((service, index) => (
+            <motion.article
+              key={service.title}
+              initial={reduced ? false : { opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: reduced ? 0 : 0.2, delay: reduced ? 0 : index * 0.035, ease: "easeOut" }}
+              className="grid gap-5 border-b border-border py-7 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.3fr)_150px] md:gap-8 md:py-8"
+            >
+              <div className="flex gap-4">
+                <span className="mt-1 font-mono text-[10px] tracking-wider text-muted-foreground">0{index + 1}</span>
+                <h3 className="font-display text-lg font-semibold leading-snug sm:text-xl">{service.title}</h3>
+              </div>
+              <div>
+                <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{service.description}</p>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-xs leading-5 text-foreground/80">
+                      <Check size={13} className="mt-1 shrink-0 text-muted-foreground" />{item}
                     </li>
                   ))}
                 </ul>
-
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {s.stack.map((t) => (
-                    <span
-                      key={t}
-                      className="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-foreground/70 border border-border"
-                    >
-                      {t}
-                    </span>
-                  ))}
+              </div>
+              <div className="flex items-center justify-between gap-3 md:flex-col md:items-end md:justify-start">
+                <div className="text-right">
+                  <div className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Starting from</div>
+                  <div className="mt-1 font-display text-xl font-semibold">{service.starting}</div>
                 </div>
-
-                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between">
-                  <span className="mono text-[11px] text-primary">{s.starting}</span>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-1 text-xs text-foreground/70 hover:text-primary transition-colors mono uppercase tracking-widest"
-                  >
-                    Discuss <ArrowUpRight size={12} />
-                  </a>
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
-
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="text-sm text-muted-foreground">Not sure what you need? Talk to me about what you need.</p>
-          <Button asChild variant="primary" size="sm">
-            <a href="#contact">Book a Free Call <ArrowUpRight size={14} /></a>
-          </Button>
+                <a
+                  href="#contact"
+                  onClick={() => selectTrack(service.title)}
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 text-xs text-foreground transition-colors hover:text-primary"
+                >
+                  Scope this track <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,172 +1,82 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, GitBranch } from "lucide-react";
 import { projects, type Project } from "@/content/site";
+import { Button } from "@/components/ui/button";
 import ProjectDialog from "./ProjectDialog";
-import { useReducedMotion, useRevealVariants } from "@/hooks/use-reduced-motion";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
+
+const ArchitectureSketch = ({ flow }: { flow: string[] }) => (
+  <div className="blueprint-grid flex min-h-[190px] flex-col justify-between p-5 sm:p-6">
+    <div className="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <span className="inline-flex items-center gap-2"><GitBranch size={12} /> Architecture map</span>
+      <span>Concept view</span>
+    </div>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {flow.map((node, index) => (
+        <div key={node} className="relative min-w-0">
+          <div className="flex min-h-[64px] flex-col justify-center border border-border bg-background/90 px-2.5 py-2 sm:px-3">
+            <span className="font-mono text-[8px] text-muted-foreground">0{index + 1}</span>
+            <span className="mt-1 break-words text-[10px] font-medium leading-4 text-foreground sm:text-[11px]">{node}</span>
+          </div>
+          {index < flow.length - 1 && index % 2 === 0 && <span aria-hidden="true" className="absolute -right-2 top-1/2 z-10 hidden h-px w-2 bg-foreground/35 sm:block" />}
+        </div>
+      ))}
+    </div>
+    <div className="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+      <span>Portfolio project</span><span>System boundaries</span>
+    </div>
+  </div>
+);
 
 const Projects = () => {
   const [active, setActive] = useState<Project | null>(null);
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
-  const reveal = useRevealVariants(30);
 
-  const openProject = (p: Project) => {
-    setActive(p);
+  const inspect = (project: Project) => {
+    setActive(project);
     setOpen(true);
   };
 
   return (
-    <section id="projects" className="relative py-24 md:py-32 surface-muted">
+    <section id="systems" className="section-anchor border-b border-border bg-card py-20 sm:py-24">
       <div className="container">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: reduced ? 0 : 0.5 }}
-              className="mono text-xs text-primary mb-4 tracking-widest uppercase"
-            >
-              // Selected Work
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: reduced ? 0 : 0.7 }}
-              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight"
-            >
-              What I have <span className="text-gradient-primary">actually built</span>.
-            </motion.h2>
+        <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div>
+            <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Selected systems</div>
+            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Architecture and portfolio builds.</h2>
           </div>
-          <p className="text-muted-foreground max-w-sm">
-            Self directed and freelance Django builds, taken from data model to deployment. Tap any card for the full technical case study.
-            Demo links point to a representative reference product, not a live deployment. Ask me for a private code or screen walkthrough.
-          </p>
+          <p className="max-w-lg text-sm leading-6 text-muted-foreground">Four self directed case studies. Each preview is a conceptual map, with implementation notes available to inspect.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
+        <div className="grid gap-5 lg:grid-cols-2">
+          {projects.map((project, index) => (
             <motion.article
-              key={p.slug}
-              custom={i}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={reveal}
-              className="group relative glass rounded-2xl overflow-hidden card-hover flex flex-col"
+              key={project.slug}
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: reduced ? 0 : 0.22, delay: reduced ? 0 : index * 0.04, ease: "easeOut" }}
+              className="card-hover flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-background"
             >
-              <button
-                type="button"
-                onClick={() => openProject(p)}
-                className="relative aspect-[16/10] overflow-hidden bg-secondary text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                aria-label={`Open case study for ${p.title}`}
-              >
-                <motion.img
-                  src={p.img}
-                  alt={`${p.title} preview`}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                  whileHover={reduced ? undefined : { scale: 1.08 }}
-                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-95 group-hover:opacity-75 transition-opacity duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-transparent to-accent/0 group-hover:from-primary/15 group-hover:to-accent/10 transition-all duration-700" />
-
-                {/* Oversized index numeral */}
-                <div className="absolute -bottom-2 -right-1 index-numeral text-[7rem] md:text-[9rem] pointer-events-none select-none opacity-90">
-                  {String(i + 1).padStart(2, "0")}
+              <ArchitectureSketch flow={project.flow} />
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                  <span>{project.category}</span><span aria-hidden="true">·</span><span>{project.year}</span><span aria-hidden="true">·</span><span>{project.role}</span>
                 </div>
-
-                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-background/80 backdrop-blur px-2.5 py-1 mono text-[10px] uppercase tracking-widest border border-border">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                  {p.year}
+                <h3 className="font-display text-xl font-semibold sm:text-2xl">{project.title}</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{project.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 border-t border-border pt-4 font-mono text-[10px] text-muted-foreground">
+                  {project.tech.map((item) => <span key={item}>{item}</span>)}
                 </div>
-                {p.tag && (
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 hidden sm:inline-flex items-center rounded-full bg-background/80 backdrop-blur px-2.5 py-1 mono text-[10px] uppercase tracking-widest border border-border text-muted-foreground">
-                    {p.tag}
-                  </div>
-                )}
-                <div className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 mono text-[10px] uppercase tracking-widest font-semibold opacity-0 group-hover:opacity-100 translate-y-[-4px] group-hover:translate-y-0 transition-all duration-500">
-                  Case study <ArrowUpRight size={11} />
-                </div>
-                {p.metrics && (
-                  <div className="absolute bottom-3 left-3 right-3 flex gap-2">
-                    {p.metrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className="flex-1 rounded-lg bg-background/75 backdrop-blur px-2.5 py-1.5 border border-border"
-                      >
-                        <div className="font-display text-sm font-bold text-foreground leading-none">{m.value}</div>
-                        <div className="mono text-[9px] uppercase tracking-wider text-muted-foreground mt-0.5">{m.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </button>
-
-               
-              <div className="p-7 flex-1 flex flex-col">
-                <div className="mono text-[10.5px] uppercase tracking-widest text-muted-foreground mb-2">
-                  {p.role}
-                </div>
-                <h3 className="font-display text-xl md:text-2xl font-semibold tracking-tight mb-2">
-                  <button
-                    type="button"
-                    onClick={() => openProject(p)}
-                    className="text-left hover:text-primary transition-colors focus:outline-none focus-visible:underline"
-                  >
-                    {p.title}
-                  </button>
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.description}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {p.tech.slice(0, 5).map((t) => (
-                    <span
-                      key={t}
-                      className="mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-secondary text-foreground/70 border border-border"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                  {p.tech.length > 5 && (
-                    <span className="mono text-[10.5px] uppercase tracking-wider px-2.5 py-1 rounded-full text-muted-foreground">
-                      +{p.tech.length - 5}
-                    </span>
-                  )}
-                </div>
-                <div className="mt-6 flex gap-2 pt-5 border-t border-border">
-                  <Button variant="primary" size="sm" onClick={() => openProject(p)}>
-                    Case Study <ArrowUpRight size={14} />
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-border pt-4">
+                  <Button type="button" size="sm" variant="default" onClick={() => inspect(project)}>
+                    Inspect breakdown <ArrowUpRight size={14} />
                   </Button>
-                  <Button asChild variant="glass" size="sm">
-                    <a
-                      href={p.demo}
-                      target={p.isDemoPlaceholder ? undefined : "_blank"}
-                      rel="noreferrer noopener"
-                      onClick={(e) => {
-                        if (p.isDemoPlaceholder) {
-                          e.preventDefault();
-                          openProject(p);
-                        }
-                      }}
-                      aria-label={`Live demo of ${p.title}`}
-                    >
-                      <ExternalLink size={14} /> Demo
-                    </a>
-                  </Button>
-                  <Button asChild variant="ghostLine" size="sm" className="ml-auto">
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={`GitHub repository for ${p.title}`}
-                    >
-                      <Github size={14} />
+                  <Button asChild size="sm" variant="outline">
+                    <a href="https://github.com/lixxontech001" target="_blank" rel="noreferrer noopener" aria-label={`Open Lixxon Tech GitHub profile for ${project.title}`}>
+                      GitHub profile <ArrowUpRight size={14} />
                     </a>
                   </Button>
                 </div>
@@ -174,14 +84,12 @@ const Projects = () => {
             </motion.article>
           ))}
         </div>
-        <div className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-          <p className="text-sm text-muted-foreground">Want to read the actual code or walk through the architecture? I am happy to screen share.</p>
-          <Button asChild variant="primary" size="sm">
-            <a href="#contact">Request a walkthrough <ArrowUpRight size={14} /></a>
-          </Button>
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="max-w-xl text-sm leading-6 text-muted-foreground">Want to review a specific implementation or discuss a similar system?</p>
+          <Button asChild variant="outline" size="sm"><a href="#contact">Request a walkthrough <ArrowUpRight size={14} /></a></Button>
         </div>
       </div>
-
       <ProjectDialog project={active} open={open} onOpenChange={setOpen} />
     </section>
   );

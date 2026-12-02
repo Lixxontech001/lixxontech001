@@ -1,32 +1,13 @@
 import { ArrowUp } from "lucide-react";
+import { site } from "@/content/site";
 
-const Footer = () => {
-  return (
-    <footer className="relative border-t border-border py-10 surface-muted">
-      <div className="container">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground font-display font-bold text-xs">
-              L
-            </span>
-            <span className="font-display font-semibold text-sm tracking-tight">
-              Lixxon<span className="text-primary">_</span>Tech
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground mono text-center">
-            Lixxon_Tech © 2025 · Crafted with Django & Precision.
-          </p>
-
-          <a
-            href="#home"
-            className="inline-flex items-center gap-2 text-xs mono text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ArrowUp size={14} /> Back to top
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="border-t border-border bg-card py-6">
+    <div className="container flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <p className="text-xs text-muted-foreground">{site.brand} © 2026 · {site.owner}</p>
+      <a href="#home" className="inline-flex min-h-9 items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"><ArrowUp size={14} /> Back to top</a>
+    </div>
+  </footer>
+);
 
 export default Footer;
