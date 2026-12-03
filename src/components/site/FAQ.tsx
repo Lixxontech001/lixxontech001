@@ -7,7 +7,10 @@ import {
 import { faqs } from "@/content/site";
 
 const FAQ = () => (
-  <section id="faq" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
+  <section
+    id="faq"
+    className="section-anchor overflow-x-clip border-b border-white/[0.08] py-16 sm:py-24"
+  >
     <div className="container grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-5">
         <div className="mono-label mb-3 text-[#71717A]">FAQ</div>
@@ -27,15 +30,15 @@ const FAQ = () => (
               value={`question-${index}`}
               className="border-b border-white/[0.08]"
             >
-              <AccordionTrigger className="py-5 text-left text-base font-medium tracking-[-0.01em] text-[#F4F4F5] transition-colors hover:text-[#60A5FA] hover:no-underline sm:text-[17px]">
-                <span className="flex items-baseline gap-4 pr-4">
+              <AccordionTrigger className="py-4 text-left text-[15px] font-medium tracking-[-0.01em] text-[#F4F4F5] transition-colors hover:text-[#60A5FA] hover:no-underline sm:py-5 sm:text-[17px]">
+                <span className="flex items-baseline gap-3 pr-3 sm:gap-4 sm:pr-4">
                   <span className="mono-label shrink-0 text-[#71717A]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span>{item.q}</span>
                 </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-5 pl-9 text-sm leading-6 text-[#A1A1AA]">
+              <AccordionContent className="pb-5 pl-7 text-sm leading-6 text-[#A1A1AA] sm:pl-9">
                 {item.a}
               </AccordionContent>
             </AccordionItem>

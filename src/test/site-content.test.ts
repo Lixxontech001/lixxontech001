@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
   aboutContent,
+  budgetRanges,
   engineeringStandards,
   faqs,
+  guarantees,
   heroData,
   process,
   projects,
+  requirementChips,
   services,
   site,
   technicalStack,
+  timelineOptions,
 } from "@/content/site";
 
 describe("portfolio overhaul specifications", () => {
@@ -23,16 +27,19 @@ describe("portfolio overhaul specifications", () => {
     ]);
   });
 
-  it("defines 4 engineering standards, 3 stack rows, 4 systems, 4 process steps, and 6 FAQs", () => {
+  it("defines 4 standards, 3 stack rows, 4 guarantees, 4 systems, 4 process steps, and 6 FAQs", () => {
     expect(engineeringStandards).toHaveLength(4);
     expect(technicalStack).toHaveLength(3);
+    expect(guarantees).toHaveLength(4);
     expect(projects).toHaveLength(4);
     expect(process).toHaveLength(4);
     expect(faqs).toHaveLength(6);
   });
 
-  it("includes Lixxon Studio and 2026 metadata without legacy 2025 or banned phrases", () => {
+  it("wires Lixxon Studio live URL, portrait path, 2026 metadata, and zero dashes or banned phrases", () => {
     expect(projects[0].title).toContain("Lixxon Studio");
+    expect(projects[0].liveUrl).toBe("https://lixxonstudio.online");
+    expect(site.portraitUrl).toBe("/portrait.jpg");
     expect(site.copyrightYear).toBe("2026");
     expect(site.brand).toBe("Lixxon Tech");
 
@@ -43,9 +50,13 @@ describe("portfolio overhaul specifications", () => {
       engineeringStandards,
       technicalStack,
       services,
+      guarantees,
       process,
       aboutContent,
       faqs,
+      requirementChips,
+      timelineOptions,
+      budgetRanges,
     });
 
     expect(serialized).not.toContain("2025");

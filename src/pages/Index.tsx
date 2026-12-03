@@ -2,12 +2,14 @@ import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
 import WhyMe from "@/components/site/WhyMe";
 import Services from "@/components/site/Services";
+import Guarantees from "@/components/site/Guarantees";
 import Projects from "@/components/site/Projects";
 import Process from "@/components/site/Process";
 import About from "@/components/site/About";
 import FAQ from "@/components/site/FAQ";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
+import MobileActionBar from "@/components/site/MobileActionBar";
 import SEO from "@/components/site/SEO";
 
 const Index = () => (
@@ -24,6 +26,7 @@ const Index = () => (
       <Hero />
       <WhyMe />
       <Services />
+      <Guarantees />
       <Projects />
       <Process />
       <About />
@@ -31,6 +34,7 @@ const Index = () => (
       <Contact />
     </main>
     <Footer />
+    <MobileActionBar />
   </>
 );
 

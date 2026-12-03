@@ -6,9 +6,12 @@ const WhyMe = () => {
   const reduced = useReducedMotion();
 
   return (
-    <section id="standards" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
+    <section
+      id="standards"
+      className="section-anchor overflow-x-clip border-b border-white/[0.08] py-16 sm:py-24"
+    >
       <div className="container">
-        <div className="mb-12 grid gap-4 md:grid-cols-[1fr_0.75fr] md:items-end">
+        <div className="mb-10 grid gap-4 sm:mb-12 md:grid-cols-[1fr_0.75fr] md:items-end">
           <div>
             <div className="mono-label mb-3 text-[#71717A]">Engineering Standards</div>
             <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
@@ -33,10 +36,10 @@ const WhyMe = () => {
                 delay: reduced ? 0 : index * 0.04,
                 ease: "easeOut",
               }}
-              className="card-hover flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111114] p-6 sm:p-7"
+              className="card-hover flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111114] p-5 sm:p-7"
             >
               <div>
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-5 flex items-center justify-between sm:mb-6">
                   <span className="mono-label text-[#71717A]">STANDARD {item.number}</span>
                   <span className="h-px w-8 bg-white/[0.1]" aria-hidden="true" />
                 </div>
@@ -50,8 +53,8 @@ const WhyMe = () => {
         </div>
 
         {/* Static Technical Stack Table */}
-        <div className="mt-14 overflow-hidden rounded-lg border border-white/[0.08] bg-[#111114]">
-          <div className="flex flex-col gap-1 border-b border-white/[0.08] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 overflow-hidden rounded-lg border border-white/[0.08] bg-[#111114] sm:mt-14">
+          <div className="flex flex-col gap-1 border-b border-white/[0.08] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <h3 className="text-sm font-semibold tracking-[-0.01em] text-[#F4F4F5]">
               Technical Stack
             </h3>
@@ -61,10 +64,10 @@ const WhyMe = () => {
             {technicalStack.map((row) => (
               <div
                 key={row.label}
-                className="grid gap-3 px-6 py-4 sm:grid-cols-[220px_1fr] sm:items-center sm:gap-6"
+                className="flex flex-col gap-3 px-4 py-4 sm:grid sm:grid-cols-[200px_1fr] sm:items-center sm:gap-6 sm:px-6"
               >
                 <div className="mono-label text-[#71717A]">{row.label}</div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {row.items.map((tech) => (
                     <span
                       key={tech}

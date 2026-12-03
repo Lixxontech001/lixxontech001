@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 
 const Footer = () => (
-  <footer className="border-t border-white/[0.08] bg-[#09090B] py-7">
+  <footer className="border-t border-white/[0.08] bg-[#09090B] pb-24 pt-7 md:pb-7">
     <div className="container flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
       <p className="font-mono text-xs text-[#71717A]">
         {site.brand} © {site.copyrightYear} · {site.owner}

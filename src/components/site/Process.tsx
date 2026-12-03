@@ -6,9 +6,12 @@ const Process = () => {
   const reduced = useReducedMotion();
 
   return (
-    <section id="process" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
+    <section
+      id="process"
+      className="section-anchor overflow-x-clip border-b border-white/[0.08] py-16 sm:py-24"
+    >
       <div className="container">
-        <div className="mb-14 grid gap-4 md:grid-cols-[1fr_0.75fr] md:items-end">
+        <div className="mb-12 grid gap-4 sm:mb-14 md:grid-cols-[1fr_0.75fr] md:items-end">
           <div>
             <div className="mono-label mb-3 text-[#71717A]">Execution Process</div>
             <h2 className="max-w-3xl text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
@@ -20,9 +23,8 @@ const Process = () => {
           </p>
         </div>
 
-        {/* Horizontal timeline stepper on desktop, clean vertical stepper on mobile */}
+        {/* Horizontal timeline stepper on desktop, crisp vertical left-rail stepper on mobile */}
         <div className="relative grid gap-8 lg:grid-cols-4 lg:gap-0">
-          {/* Desktop horizontal connector hairline */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-0 right-0 top-[15px] hidden h-px bg-white/[0.1] lg:block"
@@ -39,17 +41,15 @@ const Process = () => {
                 delay: reduced ? 0 : index * 0.04,
                 ease: "easeOut",
               }}
-              className="relative pl-10 lg:pl-0 lg:pr-8 last:lg:pr-0"
+              className="relative pl-11 lg:pl-0 lg:pr-8 last:lg:pr-0"
             >
-              {/* Mobile vertical hairline connector */}
               {index < process.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-[-2rem] left-[15px] top-8 w-px bg-white/[0.1] lg:hidden"
+                  className="absolute bottom-[-2rem] left-[15px] top-8 w-px bg-white/[0.12] lg:hidden"
                 />
               )}
 
-              {/* Step Node Marker */}
               <div className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.14] bg-[#09090B] font-mono text-[11px] font-semibold text-[#F4F4F5] lg:relative lg:mb-6">
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${

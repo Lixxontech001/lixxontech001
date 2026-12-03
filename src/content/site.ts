@@ -17,7 +17,7 @@ export const site = {
   githubHandle: "Lixxontech001",
   linkedin: "https://www.linkedin.com/in/olatoyosi-ridwan",
   cv: "/Olatoyosi_Ridwan_Django_CV.pdf",
-  portraitUrl: "",
+  portraitUrl: "/portrait.jpg",
   location: "Lagos → Global Remote",
   availability: "Available for Q1 2027 & Late 2026 Engagements · Lagos → Global Remote",
   timezoneNote:
@@ -53,11 +53,18 @@ export type Project = {
   keySpecs: string[];
   problem: string;
   architecture: string;
+  flowSteps: string[];
   blueprintNodes: BlueprintNode[];
   blueprintMetrics: { label: string; value: string }[];
   decisions: string[];
   reliability: string[];
+  tradeoff: {
+    decision: string;
+    alternative: string;
+    rationale: string;
+  };
   tech: string[];
+  matchedTrack: string;
   repoUrl: string;
   liveUrl?: string;
 };
@@ -82,6 +89,12 @@ export const projects: Project[] = [
       "B2B technical publications and partnership portals often degrade into slow, plugin-heavy CMS templates that hinder structured reading and lack clear commercial media-kit pathways.",
     architecture:
       "A strictly typed React and TypeScript publishing front-end backed by modular monograph schemas, automated SEO metadata generation, and edge-cached deployments via GitHub Actions and Vercel.",
+    flowSteps: [
+      "Authoring validates structured monograph metadata against strict TypeScript domain contracts at build time.",
+      "GitHub Actions runs lint, typecheck, and bundle verification prior to edge deployment on Vercel.",
+      "Static assets and pre-generated Open Graph tags serve directly from edge PoPs with zero origin database latency.",
+      "B2B partnership inquiries route cleanly through structured media-kit entry points.",
+    ],
     blueprintNodes: [
       { id: "edge", label: "Edge CDN", sublabel: "Vercel · Static" },
       { id: "ui", label: "Monograph UI", sublabel: "React · TypeScript" },
@@ -101,12 +114,20 @@ export const projects: Project[] = [
     ],
     reliability: [
       "Zero-runtime-bloat static bundle delivered from edge PoPs",
-      "Strict TypeScript schema validation at build time",
+      "Strict TypeScript schema validation at build time prevents broken monograph metadata",
       "Immutable release previews with instant rollback on Vercel",
-      "Accessible semantic landmark structure and keyboard navigation",
+      "Accessible semantic landmark structure, focus rings, and keyboard navigation",
     ],
+    tradeoff: {
+      decision: "Compile-time typed content modules over a heavy dynamic headless CMS runtime",
+      alternative: "Database-backed WordPress or Strapi instance requiring runtime API caching",
+      rationale:
+        "Monographs change on an editorial cadence rather than per-second. Moving schema validation to build time eliminated cold-start database queries, cut hosting overhead, and guaranteed instant edge TTFB.",
+    },
     tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "Vercel", "GitHub Actions"],
+    matchedTrack: "High-Performance Web Portals & Technical Sites",
     repoUrl: site.github,
+    liveUrl: "https://lixxonstudio.online",
   },
   {
     slug: "commerce-settlement-engine",
@@ -127,6 +148,12 @@ export const projects: Project[] = [
       "Multi-vendor marketplaces break down when concurrent checkouts oversell inventory, payment webhooks replay out of order, or vendor ledger balances drift from settlement records.",
     architecture:
       "Django and Django REST Framework enforce strict tenant boundaries and row-level locking during checkout. PostgreSQL trigram indexes power faceted catalog filtering, while Celery and Redis execute idempotent payout reconciliation.",
+    flowSteps: [
+      "Storefront submits checkout intent to Django REST API under authenticated session & rate guardrails.",
+      "PostgreSQL transaction acquires select_for_update inventory locks and writes an immutable order intent.",
+      "Payment gateway webhook arrives, passes HMAC signature verification, and checks the event idempotency ledger.",
+      "Celery workers compute vendor commission splits and trigger automated payouts via Stripe Connect or Flutterwave.",
+    ],
     blueprintNodes: [
       { id: "store", label: "Storefront", sublabel: "React · Cart" },
       { id: "api", label: "Order API", sublabel: "Django REST" },
@@ -145,12 +172,19 @@ export const projects: Project[] = [
       "Index catalog search via PostgreSQL pg_trgm instead of adding premature search cluster overhead.",
     ],
     reliability: [
-      "Cryptographic webhook signature verification before state transition",
+      "Cryptographic webhook signature verification before any state transition",
       "Append-only ledger audit entries for every debit, split, and payout",
-      "Row-level select_for_update locks preventing inventory race conditions",
+      "Row-level select_for_update locks preventing inventory overselling under concurrency",
       "Bounded Celery retry policies for downstream payment gateway timeouts",
     ],
+    tradeoff: {
+      decision: "PostgreSQL pg_trgm + GIN indexes over a separate Elasticsearch cluster",
+      alternative: "Operating Elasticsearch/OpenSearch with dual-write CDC sync pipelines",
+      rationale:
+        "Keeping catalog search inside PostgreSQL eliminated dual-write consistency bugs, kept transactional filters accurate in real time, and avoided extra cluster ops until catalog scale exceeds millions of SKUs.",
+    },
     tech: ["Django", "DRF", "PostgreSQL", "Redis", "Celery", "React"],
+    matchedTrack: "Custom Web Applications & SaaS Platforms",
     repoUrl: site.github,
   },
   {
@@ -172,6 +206,12 @@ export const projects: Project[] = [
       "Operational teams working across shifts need synchronized live visibility into resource availability while maintaining strict role segregation and verifiable accountability on sensitive edits.",
     architecture:
       "Django manages domain entities, object-level RBAC policies, and immutable audit logs. Django Channels pushes scoped WebSocket state diffs to a TypeScript/React operator console backed by PostgreSQL.",
+    flowSteps: [
+      "Operator authenticates and receives role-scoped capability claims mapped to Django permission policies.",
+      "ASGI Daphne/Uvicorn upgrades verified connections into department-scoped Django Channels rooms.",
+      "Resource mutations commit inside PostgreSQL alongside an append-only audit record capturing actor and field diff.",
+      "Channels broadcasts lightweight delta events so connected dashboards update instantaneously without polling.",
+    ],
     blueprintNodes: [
       { id: "console", label: "Ops Console", sublabel: "React · TypeScript" },
       { id: "rbac", label: "RBAC Policy", sublabel: "Django Auth" },
@@ -191,11 +231,18 @@ export const projects: Project[] = [
     ],
     reliability: [
       "Strict serializer field filtering per operational role",
-      "Append-only audit trail prohibiting update/delete mutations on logs",
-      "Authenticated WebSocket handshakes with automatic room authorization",
+      "Append-only audit trail prohibiting update and delete mutations on logs",
+      "Authenticated WebSocket handshakes with automatic room authorization checks",
       "Parameterized ORM queries and input boundary validation on all mutations",
     ],
+    tradeoff: {
+      decision: "Django Channels + Redis channel layer over short-interval HTTP polling",
+      alternative: "Client-side React Query 5-second interval polling across all shift dashboards",
+      rationale:
+        "Continuous polling across concurrent operator terminals would create unnecessary read load on PostgreSQL. Scoped WebSocket delta rooms keep UIs live in milliseconds while conserving database connections.",
+    },
     tech: ["Django", "Channels", "PostgreSQL", "React", "TypeScript"],
+    matchedTrack: "Internal Tools, Ops Dashboards & Workflow Automation",
     repoUrl: site.github,
   },
   {
@@ -217,6 +264,12 @@ export const projects: Project[] = [
       "Scheduled automation pipelines routinely drop tasks silently or trigger duplicate dispatches when upstream third-party APIs rate-limit requests or experience transient outages.",
     architecture:
       "A Python and Django scheduler validates channel payloads upfront, enqueues tenant-isolated jobs into Redis, dispatches via containerized Celery workers with exponential backoff, and routes terminal failures to a dead-letter queue.",
+    flowSteps: [
+      "Scheduler validates per-channel payload schemas and token scopes before writing jobs to the queue.",
+      "Celery Beat enqueues due jobs into tenant-partitioned Redis queues with unique idempotency keys.",
+      "Containerized workers acquire per-tenant rate-limit tokens and execute provider adapters.",
+      "Transient 429/5xx errors trigger exponential backoff; exhausted retries move cleanly into the DLQ for replay.",
+    ],
     blueprintNodes: [
       { id: "sched", label: "Scheduler", sublabel: "Django · Beat" },
       { id: "redis", label: "Broker", sublabel: "Redis Queues" },
@@ -237,10 +290,17 @@ export const projects: Project[] = [
     reliability: [
       "Idempotency tokens preventing duplicate dispatch during worker restarts",
       "Per-tenant rate-limit windows protecting shared API quotas",
-      "Dead-letter queue retention with one-click inspect and replay hooks",
+      "Dead-letter queue retention with inspect and replay workflows",
       "Structured webhook telemetry tracking attempt latency and status codes",
     ],
+    tradeoff: {
+      decision: "Celery + Redis with explicit DLQ routing over raw cron scripts or heavyweight workflow engines",
+      alternative: "Ad-hoc cron jobs or standing up Temporal/Airflow clusters for lightweight webhooks",
+      rationale:
+        "Cron offers no backoff or dead-letter isolation, while Temporal adds heavy operational footprint for standard webhook and publishing tasks. Celery over Redis gives battle-tested retries and tenant queue isolation inside a lean Docker stack.",
+    },
     tech: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "Docker"],
+    matchedTrack: "Backend Infrastructure, APIs & Integrations",
     repoUrl: site.github,
   },
 ];
@@ -374,6 +434,29 @@ export const services: Service[] = [
   },
 ];
 
+export const guarantees = [
+  {
+    number: "01",
+    title: "100% Code & IP Ownership",
+    description: "Committed directly to your repository from day one.",
+  },
+  {
+    number: "02",
+    title: "Milestone-Verified Billing",
+    description: "Payments tied to working staging builds, zero black boxes.",
+  },
+  {
+    number: "03",
+    title: "Global Timezone Overlap",
+    description: "WAT / GMT+1 with full UK/EU hours and US East mornings.",
+  },
+  {
+    number: "04",
+    title: "30-Day Post-Launch Support",
+    description: "Runbooks, walkthroughs, and stabilization included.",
+  },
+] as const;
+
 export const process = [
   {
     step: "01",
@@ -442,6 +525,36 @@ export const faqs = [
   {
     q: "Do you sign NDAs and handle confidential data securely?",
     a: "Yes. Standard mutual NDAs are welcome before scoping, and all credentials stay isolated in environment vaults.",
+  },
+] as const;
+
+export const requirementChips = [
+  "Auth & RBAC",
+  "Payments / Webhooks",
+  "Admin Dashboard",
+  "Async Queues / APIs",
+  "Cloud Deploy & CI/CD",
+  "Existing Codebase Audit",
+] as const;
+
+export const timelineOptions = [
+  {
+    id: "urgent",
+    label: "Urgent: 2 to 3 weeks",
+    sprintStructure: "Rapid 1-week sprint checkpoints with async staging builds",
+    milestoneFormat: "50% scoping kickoff / 50% staging acceptance & production handover",
+  },
+  {
+    id: "standard",
+    label: "Standard: 4 to 8 weeks",
+    sprintStructure: "Schema lock in Week 1 followed by bi-weekly staging deployments",
+    milestoneFormat: "3 milestone gates (Architecture, Core Build, Launch & Handover)",
+  },
+  {
+    id: "retainer",
+    label: "Ongoing Retainer",
+    sprintStructure: "Weekly engineering cadence with dedicated backlog & priority triage",
+    milestoneFormat: "Monthly retainer with weekly staging demos & written summaries",
   },
 ] as const;
 

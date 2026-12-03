@@ -11,9 +11,12 @@ const Services = () => {
   };
 
   return (
-    <section id="capabilities" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
+    <section
+      id="capabilities"
+      className="section-anchor overflow-x-clip border-b border-white/[0.08] py-16 sm:py-24"
+    >
       <div className="container">
-        <div className="mb-12 grid gap-4 md:grid-cols-[1fr_0.75fr] md:items-end">
+        <div className="mb-10 grid gap-4 sm:mb-12 md:grid-cols-[1fr_0.75fr] md:items-end">
           <div>
             <div className="mono-label mb-3 text-[#71717A]">Capabilities</div>
             <h2 className="max-w-3xl text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
@@ -37,9 +40,9 @@ const Services = () => {
                 delay: reduced ? 0 : index * 0.03,
                 ease: "easeOut",
               }}
-              className="grid gap-6 py-7 transition-colors duration-150 hover:bg-[#111114]/50 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)_190px] md:gap-8 md:px-4 md:py-8"
+              className="grid gap-5 py-7 transition-colors duration-150 hover:bg-[#111114]/50 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)_190px] md:gap-8 md:px-4 md:py-8"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-3.5 sm:gap-4">
                 <span className="mono-label mt-1 shrink-0 text-[#71717A]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -60,7 +63,7 @@ const Services = () => {
                 </ul>
               </div>
 
-              <div className="flex flex-row items-center justify-between gap-3 md:flex-col md:items-end md:justify-between">
+              <div className="flex flex-row items-center justify-between gap-3 border-t border-white/[0.06] pt-4 md:flex-col md:items-end md:justify-between md:border-t-0 md:pt-0">
                 <div className="md:text-right">
                   <div className="mono-label text-[#71717A]">Starting from</div>
                   <div className="mt-1 text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
@@ -70,7 +73,7 @@ const Services = () => {
                 <a
                   href="#contact"
                   onClick={() => selectTrack(service.title)}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#60A5FA] transition-colors duration-150 hover:text-[#F4F4F5]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-medium text-[#60A5FA] transition-colors duration-150 hover:text-[#F4F4F5] md:min-h-0"
                 >
                   Scope this track
                   <ArrowRight size={13} aria-hidden="true" />

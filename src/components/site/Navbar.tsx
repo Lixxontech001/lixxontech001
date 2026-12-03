@@ -75,7 +75,7 @@ const Navbar = () => {
 
         <button
           type="button"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.08] bg-[#111114] text-[#F4F4F5] transition-colors hover:border-white/[0.18] md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.08] bg-[#111114] text-[#F4F4F5] transition-colors hover:border-white/[0.18] md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
@@ -102,7 +102,7 @@ const Navbar = () => {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-white/[0.05] py-3 text-sm font-medium text-[#A1A1AA] transition-colors last:border-b-0 hover:text-[#F4F4F5]"
+                  className="flex min-h-[44px] items-center border-b border-white/[0.05] text-sm font-medium text-[#A1A1AA] transition-colors last:border-b-0 hover:text-[#F4F4F5]"
                 >
                   {link.label}
                 </a>
@@ -112,14 +112,14 @@ const Navbar = () => {
                   href={site.cv}
                   download
                   onClick={() => setOpen(false)}
-                  className="inline-flex min-h-10 items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#F4F4F5]"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#F4F4F5]"
                 >
                   <Download size={14} aria-hidden="true" /> Download CV
                 </a>
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-9 items-center justify-center rounded-md bg-zinc-100 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-zinc-100 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white"
                 >
                   Start a Project
                 </a>
