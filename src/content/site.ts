@@ -1,119 +1,308 @@
+// =============================================================================
+// Lixxon Tech: Centralized Portfolio Content & Case Study Specifications
+// Edit copy, project specifications, pricing tracks, and links in this file.
+// =============================================================================
+
 export const site = {
   brand: "Lixxon Tech",
+  monogram: "LT",
   owner: "Olatoyosi Ridwan",
-  role: "Django + React Developer",
-  tagline: "Reliable Django backends and React interfaces, designed end to end.",
+  role: "Full-Stack Systems Engineer",
+  tagline:
+    "I architect backend infrastructure, custom internal tools, APIs, and React interfaces built for reliability from schema to deployment.",
   email: "lixxontech@gmail.com",
-  whatsapp: "https://wa.me/2349040057383?text=Hi%20Lixxon%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project.",
-  github: "https://github.com/lixxontech001",
-  linkedin: "",
+  whatsapp:
+    "https://wa.me/2349040057383?text=Hi%20Lixxon%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+  github: "https://github.com/Lixxontech001",
+  githubHandle: "Lixxontech001",
+  linkedin: "https://www.linkedin.com/in/olatoyosi-ridwan",
   cv: "/Olatoyosi_Ridwan_Django_CV.pdf",
-  location: "Lagos, Nigeria · Remote worldwide",
-  availability: "Open to new project inquiries",
+  portraitUrl: "",
+  location: "Lagos → Global Remote",
+  availability: "Available for Q1 2027 & Late 2026 Engagements · Lagos → Global Remote",
+  timezoneNote:
+    "WAT (GMT+1) · Full EU/UK overlap & US morning overlap · Replies within 24 hours.",
+  copyrightYear: "2026",
 } as const;
+
+export const heroData = {
+  typedPhrases: ["resilient", "high-throughput", "production", "automated"] as const,
+  subheadline:
+    "I’m Olatoyosi Ridwan, a Full-Stack Systems Engineer and Cybersecurity undergrad at LAUTECH. I architect backend infrastructure, custom internal tools, APIs, and React interfaces built for reliability from schema to deployment.",
+  metrics: [
+    { label: "CORE ARCHITECTURE", value: "Python · Django · TypeScript" },
+    { label: "DELIVERY SCOPE", value: "Tools, APIs & Full-Stack" },
+    { label: "SECURITY FOUNDATION", value: "B.Tech Cybersecurity, LAUTECH" },
+  ],
+} as const;
+
+export type BlueprintNode = {
+  id: string;
+  label: string;
+  sublabel: string;
+};
 
 export type Project = {
   slug: string;
   title: string;
+  badge: string;
   category: string;
   year: string;
   role: string;
   summary: string;
+  keySpecs: string[];
   problem: string;
   architecture: string;
-  flow: string[];
+  blueprintNodes: BlueprintNode[];
+  blueprintMetrics: { label: string; value: string }[];
   decisions: string[];
   reliability: string[];
   tech: string[];
+  repoUrl: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "tradesphere",
-    title: "TradeSphere Marketplace",
-    category: "Commerce and payments",
+    slug: "lixxon-studio",
+    title: "Lixxon Studio · Editorial & B2B Monograph Platform",
+    badge: "Live Platform · 2026",
+    category: "Editorial & B2B Platform",
     year: "2026",
-    role: "Solo Developer",
-    summary: "A portfolio marketplace concept for vendor catalogues, buyer checkout, and settlement workflows.",
-    problem: "Marketplace flows need to keep vendor inventory, orders, and payment events consistent even when a request is retried.",
-    architecture: "A Django REST API coordinates buyer and vendor workflows. PostgreSQL stores the order ledger, while Celery handles work that can safely run outside the request cycle.",
-    flow: ["React storefront", "Django REST API", "PostgreSQL ledger", "Celery tasks"],
-    decisions: ["Model order state changes explicitly", "Keep payment events idempotent", "Separate vendor inventory by account", "Use indexed search for catalogue queries"],
-    reliability: ["Validate webhook signatures", "Record payment event outcomes", "Keep retries safe to repeat", "Protect vendor data at the query layer"],
-    tech: ["Django", "DRF", "PostgreSQL", "Celery", "Redis", "React"],
+    role: "Sole Architect & Engineer",
+    summary:
+      "Full-stack editorial publishing platform and B2B partnerships portal engineered for structured technical monographs, compliance-ready content workflows, and fast static/edge delivery.",
+    keySpecs: [
+      "Modular content schema",
+      "B2B media kit portal",
+      "Automated CI/CD on Vercel",
+      "High-retention editorial UX",
+    ],
+    problem:
+      "B2B technical publications and partnership portals often degrade into slow, plugin-heavy CMS templates that hinder structured reading and lack clear commercial media-kit pathways.",
+    architecture:
+      "A strictly typed React and TypeScript publishing front-end backed by modular monograph schemas, automated SEO metadata generation, and edge-cached deployments via GitHub Actions and Vercel.",
+    blueprintNodes: [
+      { id: "edge", label: "Edge CDN", sublabel: "Vercel · Static" },
+      { id: "ui", label: "Monograph UI", sublabel: "React · TypeScript" },
+      { id: "schema", label: "Content Schema", sublabel: "Structured JSON" },
+      { id: "portal", label: "B2B Kit", sublabel: "Partner Workflow" },
+    ],
+    blueprintMetrics: [
+      { label: "DELIVERY", value: "Edge Static" },
+      { label: "PIPELINE", value: "GH Actions" },
+      { label: "SCHEMA", value: "Typed TS" },
+    ],
+    decisions: [
+      "Model monographs, partnership briefs, and metadata through strongly typed domain schemas.",
+      "Isolate editorial layout templates from presentation tokens to keep long-form reading fast and distraction-free.",
+      "Pre-generate structured Open Graph, canonical, and JSON-LD metadata per route.",
+      "Wire automated lint, build, and preview deployments into GitHub Actions before production promotion.",
+    ],
+    reliability: [
+      "Zero-runtime-bloat static bundle delivered from edge PoPs",
+      "Strict TypeScript schema validation at build time",
+      "Immutable release previews with instant rollback on Vercel",
+      "Accessible semantic landmark structure and keyboard navigation",
+    ],
+    tech: ["React", "Vite", "TypeScript", "Tailwind CSS", "Vercel", "GitHub Actions"],
+    repoUrl: site.github,
   },
   {
-    slug: "mediboard",
-    title: "MediBoard Clinical Dashboard",
-    category: "Operations and access control",
+    slug: "commerce-settlement-engine",
+    title: "Multi-Vendor Commerce & Settlement Engine",
+    badge: "Backend & Marketplace System · 2026",
+    category: "Marketplace & Payments",
     year: "2026",
-    role: "Solo Developer",
-    summary: "A portfolio dashboard concept for scheduling, resource visibility, and role based access patterns.",
-    problem: "Clinical operations depend on clear ownership of records and timely visibility into schedules and resource changes.",
-    architecture: "Django manages the domain model and permission checks. React presents role specific views, with Django Channels available for updates that need to reach several screens at once.",
-    flow: ["React staff views", "Django access layer", "PostgreSQL records", "Channels updates"],
-    decisions: ["Keep access rules close to the data", "Separate staff roles and capabilities", "Use explicit audit events", "Keep real time updates scoped to a room"],
-    reliability: ["Validate input at the API boundary", "Log sensitive record actions", "Limit each role to necessary fields", "Keep background notifications retryable"],
-    tech: ["Django", "PostgreSQL", "Channels", "React", "TypeScript"],
+    role: "Full-Stack Systems Engineer",
+    summary:
+      "Multi-tenant marketplace engine handling vendor inventory isolation, faceted PostgreSQL trigram search, idempotent checkout webhooks, and automated split-payout pipelines.",
+    keySpecs: [
+      "Atomic order transactions",
+      "Celery + Redis async queues",
+      "Split payouts (Stripe Connect / Flutterwave)",
+      "Audit trail",
+    ],
+    problem:
+      "Multi-vendor marketplaces break down when concurrent checkouts oversell inventory, payment webhooks replay out of order, or vendor ledger balances drift from settlement records.",
+    architecture:
+      "Django and Django REST Framework enforce strict tenant boundaries and row-level locking during checkout. PostgreSQL trigram indexes power faceted catalog filtering, while Celery and Redis execute idempotent payout reconciliation.",
+    blueprintNodes: [
+      { id: "store", label: "Storefront", sublabel: "React · Cart" },
+      { id: "api", label: "Order API", sublabel: "Django REST" },
+      { id: "ledger", label: "Ledger DB", sublabel: "PostgreSQL · ACID" },
+      { id: "payout", label: "Settlement", sublabel: "Celery · Webhooks" },
+    ],
+    blueprintMetrics: [
+      { label: "TXN MODEL", value: "Atomic ACID" },
+      { label: "PAYOUTS", value: "Stripe / FW" },
+      { label: "SEARCH", value: "PG Trigram" },
+    ],
+    decisions: [
+      "Enforce an explicit order and payout state machine inside atomic database transactions.",
+      "Key incoming payment webhooks by provider event ID to guarantee safe, idempotent replay handling.",
+      "Scope vendor SKUs, settlements, and analytics queries strictly to authenticated tenant accounts.",
+      "Index catalog search via PostgreSQL pg_trgm instead of adding premature search cluster overhead.",
+    ],
+    reliability: [
+      "Cryptographic webhook signature verification before state transition",
+      "Append-only ledger audit entries for every debit, split, and payout",
+      "Row-level select_for_update locks preventing inventory race conditions",
+      "Bounded Celery retry policies for downstream payment gateway timeouts",
+    ],
+    tech: ["Django", "DRF", "PostgreSQL", "Redis", "Celery", "React"],
+    repoUrl: site.github,
   },
   {
-    slug: "postflow",
-    title: "PostFlow Publishing Suite",
-    category: "Scheduling and job queues",
+    slug: "rbac-clinical-portal",
+    title: "Realtime Operations & RBAC Clinical Portal",
+    badge: "Internal Tool & Dashboard · 2026",
+    category: "Internal Tool & RBAC",
     year: "2026",
-    role: "Solo Developer",
-    summary: "A portfolio publishing workflow for scheduled posts, channel specific payloads, and recoverable background jobs.",
-    problem: "Scheduled publishing needs to handle provider failures without losing work or creating duplicate posts.",
-    architecture: "Django owns workspaces and post state. Celery and Redis run scheduled jobs, while provider adapters keep channel specific behavior out of the core workflow.",
-    flow: ["React workspace", "Django scheduler", "Redis queue", "Celery workers"],
-    decisions: ["Use a provider adapter per channel", "Make retries visible and bounded", "Validate payloads before enqueueing", "Keep workspace access scoped"],
-    reliability: ["Retry temporary provider failures", "Retain failed jobs for review", "Track each publishing attempt", "Respect external rate limits"],
-    tech: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "React"],
+    role: "Architect & Developer",
+    summary:
+      "Role-segmented operational dashboard supporting live resource allocation, scheduling, WebSocket state broadcasting, and immutable user action logs.",
+    keySpecs: [
+      "Django Channels WebSockets",
+      "Granular RBAC",
+      "Immutable audit logs",
+      "Exportable CSV/PDF reports",
+    ],
+    problem:
+      "Operational teams working across shifts need synchronized live visibility into resource availability while maintaining strict role segregation and verifiable accountability on sensitive edits.",
+    architecture:
+      "Django manages domain entities, object-level RBAC policies, and immutable audit logs. Django Channels pushes scoped WebSocket state diffs to a TypeScript/React operator console backed by PostgreSQL.",
+    blueprintNodes: [
+      { id: "console", label: "Ops Console", sublabel: "React · TypeScript" },
+      { id: "rbac", label: "RBAC Policy", sublabel: "Django Auth" },
+      { id: "ws", label: "Channel Layer", sublabel: "ASGI · WebSockets" },
+      { id: "audit", label: "Audit Store", sublabel: "PostgreSQL" },
+    ],
+    blueprintMetrics: [
+      { label: "REALTIME", value: "Channels WS" },
+      { label: "ACCESS", value: "Granular RBAC" },
+      { label: "EXPORTS", value: "CSV / PDF" },
+    ],
+    decisions: [
+      "Centralize permission checks in reusable policy classes applied consistently to REST and WebSocket consumers.",
+      "Broadcast minimal room-scoped state deltas over Channels rather than polling heavy list endpoints.",
+      "Record actor ID, timestamp, resource reference, and field diff in an append-only audit table.",
+      "Generate server-verified CSV and PDF operational reports from normalized query sets.",
+    ],
+    reliability: [
+      "Strict serializer field filtering per operational role",
+      "Append-only audit trail prohibiting update/delete mutations on logs",
+      "Authenticated WebSocket handshakes with automatic room authorization",
+      "Parameterized ORM queries and input boundary validation on all mutations",
+    ],
+    tech: ["Django", "Channels", "PostgreSQL", "React", "TypeScript"],
+    repoUrl: site.github,
   },
   {
-    slug: "estatepro",
-    title: "EstatePro Property Portal",
-    category: "Search and internal tools",
+    slug: "job-scheduling-pipeline",
+    title: "Resilient Job-Scheduling & Publishing Pipeline",
+    badge: "Automation & Queue Infrastructure · 2026",
+    category: "Queue & Automation",
     year: "2026",
-    role: "Solo Developer",
-    summary: "A portfolio property portal concept paired with an agent workspace for listings and lead follow up.",
-    problem: "Property teams need useful listing filters and a dependable way to move new enquiries to the right person.",
-    architecture: "A React interface consumes a Django REST API. PostgreSQL supports listing and lead records, with location aware search represented as a separate query concern.",
-    flow: ["React listing pages", "Django REST API", "PostgreSQL data", "Celery alerts"],
-    decisions: ["Keep public and staff views distinct", "Represent listing filters explicitly", "Route leads with a clear assignment rule", "Use structured metadata for listing pages"],
-    reliability: ["Validate listing changes", "Keep lead assignment auditable", "Protect staff actions with role checks", "Send alerts through retryable tasks"],
-    tech: ["Django", "DRF", "PostgreSQL", "React", "TypeScript"],
+    role: "Backend & Systems Developer",
+    summary:
+      "Multi-tenant scheduling engine with dead-letter queues, exponential backoff retries, rate-limit protection, and per-channel payload validation.",
+    keySpecs: [
+      "Celery + DLQ failure recovery",
+      "Multi-tenant isolation",
+      "Webhook monitoring",
+      "API rate controls",
+    ],
+    problem:
+      "Scheduled automation pipelines routinely drop tasks silently or trigger duplicate dispatches when upstream third-party APIs rate-limit requests or experience transient outages.",
+    architecture:
+      "A Python and Django scheduler validates channel payloads upfront, enqueues tenant-isolated jobs into Redis, dispatches via containerized Celery workers with exponential backoff, and routes terminal failures to a dead-letter queue.",
+    blueprintNodes: [
+      { id: "sched", label: "Scheduler", sublabel: "Django · Beat" },
+      { id: "redis", label: "Broker", sublabel: "Redis Queues" },
+      { id: "worker", label: "Workers", sublabel: "Celery · Docker" },
+      { id: "dlq", label: "DLQ Monitor", sublabel: "Retries · Alerts" },
+    ],
+    blueprintMetrics: [
+      { label: "RECOVERY", value: "Celery + DLQ" },
+      { label: "BACKOFF", value: "Exponential" },
+      { label: "RUNTIME", value: "Dockerized" },
+    ],
+    decisions: [
+      "Validate per-channel payload schemas and token scopes before writing jobs to the queue.",
+      "Encapsulate downstream integrations behind uniform adapter interfaces with standardized error classification.",
+      "Separate transient rate-limit retries from permanent payload failures routed to a dead-letter queue.",
+      "Package worker, beat scheduler, and web API topologies with deterministic Docker configuration.",
+    ],
+    reliability: [
+      "Idempotency tokens preventing duplicate dispatch during worker restarts",
+      "Per-tenant rate-limit windows protecting shared API quotas",
+      "Dead-letter queue retention with one-click inspect and replay hooks",
+      "Structured webhook telemetry tracking attempt latency and status codes",
+    ],
+    tech: ["Python", "Django", "Celery", "Redis", "PostgreSQL", "Docker"],
+    repoUrl: site.github,
   },
 ];
 
 export const engineeringStandards = [
   {
     number: "01",
-    title: "Schema first backend design",
-    description: "Start with clear PostgreSQL models, API contracts, and deliberate migrations so new features do not weaken the foundation.",
+    title: "Schema-First Backend Architecture",
+    description:
+      "Every system starts with normalized PostgreSQL data models, strict API contracts, and clean migration histories so features scale without rewriting the foundation.",
   },
   {
     number: "02",
-    title: "Security by default",
-    description: "Cybersecurity study at LAUTECH informs practical choices around permissions, input validation, secret handling, and audit records.",
+    title: "Security by Default",
+    description:
+      "Grounded in formal Cybersecurity training at LAUTECH. Role-based access control, parameterized queries, webhook signature verification, secret isolation, and audit trails are built in from commit one.",
   },
   {
     number: "03",
-    title: "End to end ownership",
-    description: "Connect the data model, Django APIs, background jobs, React interface, and deployment without losing context between layers.",
+    title: "End-to-End Ownership",
+    description:
+      "One engineer across backend APIs, async job queues, React frontends, containerization, and CI/CD. Zero handoff friction between database design and user interface.",
   },
   {
     number: "04",
-    title: "Clear, iterative delivery",
-    description: "Agree on scope early, share working checkpoints, test critical paths, and leave the codebase documented for its next owner.",
+    title: "Transparent, Iterative Delivery",
+    description:
+      "Bi-weekly staging deployments, typed codebases, automated test coverage on critical paths, and clear documentation so your team owns every line cleanly.",
   },
-];
+] as const;
 
 export const technicalStack = [
-  { label: "Backend and data", items: ["Python", "Django", "Django REST Framework", "FastAPI", "PostgreSQL", "Redis", "Celery", "WebSockets"] },
-  { label: "Frontend and interfaces", items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Vite"] },
-  { label: "Infrastructure and tooling", items: ["Docker", "GitHub Actions", "AWS", "Vercel", "Linux", "Sentry", "Stripe", "Flutterwave"] },
-];
+  {
+    label: "Backend & Data",
+    items: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "WebSockets",
+    ],
+  },
+  {
+    label: "Frontend & Interfaces",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "Vite"],
+  },
+  {
+    label: "Infrastructure & Tooling",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "AWS",
+      "Vercel",
+      "Linux",
+      "Sentry",
+      "Stripe / Flutterwave APIs",
+    ],
+  },
+] as const;
 
 export type Service = {
   title: string;
@@ -124,33 +313,63 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    title: "Custom Web Applications and SaaS Platforms",
-    description: "Multi tenant applications built with Django, Django REST Framework, React, and TypeScript.",
-    deliverables: ["Relational data model and role based access", "Billing and subscription flows", "Background workers", "Staging and production deployment"],
+    title: "Custom Web Applications & SaaS Platforms",
+    description:
+      "End-to-end multi-tenant applications engineered with Django/DRF and React/TypeScript.",
+    deliverables: [
+      "Relational schema design & RBAC auth",
+      "Billing & subscriptions (Stripe / Flutterwave)",
+      "Background workers & async pipelines",
+      "Staging & production deploys",
+    ],
     starting: "$2,500",
   },
   {
-    title: "Internal Tools, Operations Dashboards, and Workflow Automation",
-    description: "Purpose built portals and dashboards that give teams a clearer view of work and replace fragile manual steps.",
-    deliverables: ["Role based permissions", "Live data feeds where needed", "CSV and PDF reporting", "Audit records and service integrations"],
+    title: "Internal Tools, Ops Dashboards & Workflow Automation",
+    description:
+      "Purpose-built operational portals, real-time analytics dashboards, and automation engines that replace fragile spreadsheets.",
+    deliverables: [
+      "Real-time WebSocket feeds",
+      "Role-based permissions & audit logging",
+      "CSV & PDF operational reporting",
+      "Third-party API sync",
+    ],
     starting: "$1,500",
   },
   {
-    title: "Backend Infrastructure, APIs, and Integrations",
-    description: "Documented APIs, webhook flows, and payment or service integrations designed around predictable failure handling.",
-    deliverables: ["OAuth2 or JWT authentication", "Idempotent webhooks and retries", "Rate limits and async queues", "Automated tests for critical paths"],
+    title: "Backend Infrastructure, APIs & Integrations",
+    description:
+      "High-reliability REST APIs, webhook pipelines, and payment or service integrations built with OpenAPI documentation.",
+    deliverables: [
+      "OAuth2 / JWT authentication",
+      "Idempotent webhooks with retries",
+      "Rate limiting & Celery / Redis queues",
+      "Automated pytest suites",
+    ],
     starting: "$1,200",
   },
   {
-    title: "Performance Reviews, Refactoring, and Cloud Deployment",
-    description: "Find slow queries, reduce application friction, improve delivery checks, and make Python services easier to operate.",
-    deliverables: ["Query and profiling review", "Docker and CI workflows", "Cloud deployment setup", "Error reporting and handover notes"],
+    title: "Performance Audits, Legacy Refactoring & Cloud Deployment",
+    description:
+      "Rescuing slow or unstable Django/Python codebases, eliminating N+1 queries, containerizing deployments, and setting up observability.",
+    deliverables: [
+      "Query & profiling audit",
+      "Docker + GitHub Actions CI/CD",
+      "Zero-downtime cloud setup",
+      "Sentry error tracking",
+    ],
     starting: "$1,000",
   },
   {
-    title: "Web Portals and Technical Sites",
-    description: "Fast public websites, documentation portals, and editorial experiences backed by a maintainable content structure.",
-    deliverables: ["React or Next.js interface", "Structured metadata and SEO", "Content management integration", "Performance review before handover"],
+    title: "High-Performance Web Portals & Technical Sites",
+    description:
+      "Editorial platforms, B2B media/documentation portals, and fast marketing interfaces backed by clean headless architecture.",
+    deliverables: [
+      "Next.js / React frontend",
+      "Structured SEO & metadata",
+      "CMS integration",
+      "95+ Lighthouse performance",
+    ],
     starting: "$700",
   },
 ];
@@ -158,49 +377,78 @@ export const services: Service[] = [
 export const process = [
   {
     step: "01",
-    title: "Discovery and specification",
-    description: "A technical conversation or written brief becomes a clear scope, architecture outline, and milestone plan before development begins.",
+    title: "Discovery & Spec",
+    description:
+      "Technical call or async brief. You receive a written scope, architecture plan, and fixed milestone timeline before any code is written.",
   },
   {
     step: "02",
-    title: "Data model and contracts",
-    description: "Agree on the core records, permissions, API boundaries, and main interface flows while changes are still easy to make.",
+    title: "Data Model & Contracts",
+    description:
+      "Database schema, permissions matrix, and API contracts locked early so changes stay cheap.",
   },
   {
     step: "03",
-    title: "Staging checkpoints",
-    description: "Review working slices on staging, share concise updates, and keep decisions visible as the system takes shape.",
+    title: "Staging Sprints",
+    description:
+      "Twice-weekly updates pushed to a live staging URL with short async walkthroughs so you verify progress continuously.",
   },
   {
     step: "04",
-    title: "Deployment and handover",
-    description: "Receive the code, setup notes, deployment walkthrough, and a defined period for launch stabilization.",
+    title: "Deployment & Handover",
+    description:
+      "Clean production deploy, full Git repository ownership, setup runbooks, and 30 days of post-launch stabilization support.",
   },
-];
+] as const;
+
+export const aboutContent = {
+  heading: "Built by an engineer who cares how systems hold up in production.",
+  paragraphs: [
+    "I’m Olatoyosi Ridwan, a full-stack systems engineer operating as Lixxon Tech while completing my B.Tech in Cybersecurity at Ladoke Akintola University of Technology (LAUTECH). I specialize in building the unglamorous, high-leverage software businesses actually run on: web applications, custom internal tools, API backends, and automated workflows.",
+    "My academic background in Cybersecurity directly shapes my engineering habits. Authentication flows, permission boundaries, input validation, and audit logging are designed as core infrastructure, never bolted on right before launch.",
+    "Whether you need an MVP architected cleanly from scratch, an internal tool that eliminates manual operations, or a backend engineer to stabilize an existing Python/Django system, I work directly with founders and teams across US, UK, and European timezones.",
+  ],
+  specRows: [
+    { label: "ENTITY", value: "Lixxon Tech" },
+    { label: "ENGINEER", value: "Olatoyosi Ridwan" },
+    { label: "PRIMARY STACK", value: "Python · Django · React · TS" },
+    { label: "EDUCATION", value: "B.Tech Cybersecurity, LAUTECH" },
+    { label: "TIMEZONE", value: "WAT (GMT+1) · Global Remote" },
+    { label: "AVAILABILITY", value: "Late 2026 / Q1 2027", active: true },
+  ],
+} as const;
 
 export const faqs = [
   {
     q: "What is a typical project timeline?",
-    a: "Focused APIs, internal tools, and dashboards often take two to three weeks. Larger multi module applications can take four to eight weeks, depending on scope and review cycles.",
+    a: "2 to 3 weeks for APIs, internal tools, and dashboards; 4 to 8 weeks for full multi-tenant web applications. Every build begins with a written technical specification so milestones stay grounded.",
   },
   {
     q: "Who owns the source code and intellectual property?",
-    a: "You own the project code and agreed deliverables. Work can be committed directly to your GitHub or GitLab repository from the start.",
+    a: "100% yours from commit one. Code is pushed directly to your GitHub or GitLab repository with full documentation and deployment runbooks.",
   },
   {
     q: "How do pricing and milestones work?",
-    a: "A written scope comes first. Projects can be priced by milestone against agreed deliverables, with ongoing work discussed separately before it begins.",
+    a: "Fixed-scope milestone billing tied to verified staging deliverables, or monthly retainers for ongoing engineering and maintenance.",
   },
   {
-    q: "How do you work with teams in other time zones?",
-    a: "I am based in Lagos, Nigeria, and work remotely. Written updates and recorded walkthroughs help keep decisions moving across UK, European, and US time zones.",
+    q: "How do you handle timezone overlap for international teams?",
+    a: "Based in Lagos, WAT (GMT+1), providing direct overlap with all UK/EU working hours and US East Coast mornings, backed by clear async Loom and written updates.",
   },
   {
-    q: "Can you work on an existing codebase?",
-    a: "Yes. I can review an existing Django or React codebase, explain the findings, and agree on a focused plan for fixes, refactoring, or new features.",
+    q: "Can you work on an existing codebase or only greenfield builds?",
+    a: "Both. I regularly audit, refactor, optimize queries, and ship features inside existing Django and React repositories.",
   },
   {
-    q: "Can you sign an NDA?",
-    a: "Yes. A mutual NDA can be reviewed and signed before project details are shared.",
+    q: "Do you sign NDAs and handle confidential data securely?",
+    a: "Yes. Standard mutual NDAs are welcome before scoping, and all credentials stay isolated in environment vaults.",
   },
-];
+] as const;
+
+export const budgetRanges = [
+  "$700 to $1,200",
+  "$1,200 to $2,500",
+  "$2,500 to $5,000",
+  "$5,000+",
+  "Retainer / Need Scoping",
+] as const;

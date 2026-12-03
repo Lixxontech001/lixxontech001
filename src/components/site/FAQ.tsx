@@ -1,21 +1,47 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { faqs } from "@/content/site";
 
 const FAQ = () => (
-  <section id="faq" className="section-anchor border-b border-border py-20 sm:py-24">
-    <div className="container grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
-      <div>
-        <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Frequently asked</div>
-        <h2 className="max-w-md font-display text-3xl font-semibold leading-tight sm:text-4xl">Useful details before we begin.</h2>
+  <section id="faq" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
+    <div className="container grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="lg:col-span-5">
+        <div className="mono-label mb-3 text-[#71717A]">FAQ</div>
+        <h2 className="max-w-md text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl">
+          Practical answers before we scope.
+        </h2>
+        <p className="mt-4 max-w-sm text-sm leading-6 text-[#A1A1AA]">
+          Direct answers on timelines, code ownership, milestone billing, and collaboration.
+        </p>
       </div>
-      <Accordion type="single" collapsible className="w-full border-t border-border">
-        {faqs.map((item, index) => (
-          <AccordionItem key={item.q} value={`question-${index}`} className="border-border">
-            <AccordionTrigger className="py-5 text-left font-display text-base font-medium hover:no-underline sm:text-lg">{item.q}</AccordionTrigger>
-            <AccordionContent className="max-w-2xl pb-5 text-sm leading-6 text-muted-foreground">{item.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+
+      <div className="lg:col-span-7">
+        <Accordion type="single" collapsible className="w-full border-t border-white/[0.08]">
+          {faqs.map((item, index) => (
+            <AccordionItem
+              key={item.q}
+              value={`question-${index}`}
+              className="border-b border-white/[0.08]"
+            >
+              <AccordionTrigger className="py-5 text-left text-base font-medium tracking-[-0.01em] text-[#F4F4F5] transition-colors hover:text-[#60A5FA] hover:no-underline sm:text-[17px]">
+                <span className="flex items-baseline gap-4 pr-4">
+                  <span className="mono-label shrink-0 text-[#71717A]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.q}</span>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 pl-9 text-sm leading-6 text-[#A1A1AA]">
+                {item.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
     </div>
   </section>
 );

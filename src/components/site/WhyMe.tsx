@@ -6,49 +6,77 @@ const WhyMe = () => {
   const reduced = useReducedMotion();
 
   return (
-    <section id="standards" className="section-anchor border-b border-border py-20 sm:py-24">
+    <section id="standards" className="section-anchor border-b border-white/[0.08] py-20 sm:py-24">
       <div className="container">
-        <div className="mb-12 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
+        <div className="mb-12 grid gap-4 md:grid-cols-[1fr_0.75fr] md:items-end">
           <div>
-            <div className="mb-4 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Engineering standards</div>
-            <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Built for maintainability, not demo day.</h2>
+            <div className="mono-label mb-3 text-[#71717A]">Engineering Standards</div>
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              Built for maintainability, not demo day.
+            </h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-muted-foreground">A small set of practices keeps each build understandable, reviewable, and ready for its next change.</p>
+          <p className="max-w-md text-sm leading-6 text-[#A1A1AA]">
+            Four non-negotiable engineering principles that keep systems reliable under load, auditable in production, and straightforward for the next engineer to own.
+          </p>
         </div>
 
-        <div className="grid border-l border-t border-border sm:grid-cols-2">
+        {/* 2x2 Bento Engineering Matrix */}
+        <div className="grid gap-4 sm:grid-cols-2">
           {engineeringStandards.map((item, index) => (
             <motion.article
               key={item.number}
               initial={reduced ? false : { opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: reduced ? 0 : 0.22, delay: reduced ? 0 : index * 0.035, ease: "easeOut" }}
-              className="min-h-[190px] border-b border-r border-border p-6 sm:p-8"
+              transition={{
+                duration: reduced ? 0 : 0.2,
+                delay: reduced ? 0 : index * 0.04,
+                ease: "easeOut",
+              }}
+              className="card-hover flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111114] p-6 sm:p-7"
             >
-              <div className="mb-8 flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-wider text-muted-foreground">{item.number}</span>
-                <span className="h-px w-9 bg-border" />
+              <div>
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="mono-label text-[#71717A]">STANDARD {item.number}</span>
+                  <span className="h-px w-8 bg-white/[0.1]" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#F4F4F5] sm:text-xl">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#A1A1AA]">{item.description}</p>
               </div>
-              <h3 className="font-display text-xl font-semibold">{item.title}</h3>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{item.description}</p>
             </motion.article>
           ))}
         </div>
 
-        <div className="mt-14 border-t border-border">
-          <div className="flex flex-col gap-2 border-b border-border py-5 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="font-display text-xl font-semibold">Technical stack</h3>
-            <p className="text-sm text-muted-foreground">Tools selected to fit the system, not a checklist.</p>
+        {/* Static Technical Stack Table */}
+        <div className="mt-14 overflow-hidden rounded-lg border border-white/[0.08] bg-[#111114]">
+          <div className="flex flex-col gap-1 border-b border-white/[0.08] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="text-sm font-semibold tracking-[-0.01em] text-[#F4F4F5]">
+              Technical Stack
+            </h3>
+            <span className="mono-label text-[#71717A]">Production Toolchain</span>
           </div>
-          {technicalStack.map((row) => (
-            <div key={row.label} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[220px_1fr] sm:gap-6">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{row.label}</div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-foreground/85">
-                {row.items.map((item) => <span key={item}>{item}</span>)}
+          <div className="divide-y divide-white/[0.08]">
+            {technicalStack.map((row) => (
+              <div
+                key={row.label}
+                className="grid gap-3 px-6 py-4 sm:grid-cols-[220px_1fr] sm:items-center sm:gap-6"
+              >
+                <div className="mono-label text-[#71717A]">{row.label}</div>
+                <div className="flex flex-wrap gap-2">
+                  {row.items.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-white/[0.08] bg-[#141418] px-2.5 py-1 text-xs font-medium text-[#F4F4F5]/90"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -3,8 +3,9 @@ import { projects, site } from "@/content/site";
 
 const SEO = () => {
   useEffect(() => {
-    const title = `${site.brand} | ${site.role}`;
-    const description = `${site.owner} builds Django backends, React interfaces, APIs, and internal tools with a focus on maintainable systems and secure foundations.`;
+    const title = `${site.brand} | ${site.owner} · ${site.role}`;
+    const description =
+      "Olatoyosi Ridwan (Lixxon Tech) is a Full-Stack Systems Engineer and Cybersecurity undergrad at LAUTECH architecting resilient backend infrastructure, internal tools, APIs, and React interfaces.";
     const url = window.location.origin;
     document.title = title;
     document.documentElement.lang = "en";
@@ -13,11 +14,9 @@ const SEO = () => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
       if (!element) {
         element = document.createElement("meta");
-        Object.entries(attrs).forEach(([key, value]) => element?.setAttribute(key, value));
         document.head.appendChild(element);
-      } else {
-        Object.entries(attrs).forEach(([key, value]) => element?.setAttribute(key, value));
       }
+      Object.entries(attrs).forEach(([key, value]) => element?.setAttribute(key, value));
     };
 
     setMeta('meta[name="description"]', { name: "description", content: description });
@@ -52,7 +51,7 @@ const SEO = () => {
         { "@type": "WebSite", name: site.brand, url, description },
         {
           "@type": "ItemList",
-          name: "Selected portfolio projects",
+          name: "Selected Systems & Architecture Case Studies",
           itemListElement: projects.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
