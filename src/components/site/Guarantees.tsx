@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { guarantees } from "@/content/site";
+import { Check, X } from "lucide-react";
+import { clientFit, guarantees } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const Guarantees = () => {
@@ -7,18 +8,18 @@ const Guarantees = () => {
 
   return (
     <section
-      aria-label="Engagement guarantees"
+      aria-label="Engineering guarantees and client fit"
       className="overflow-x-clip border-b border-white/[0.08] bg-[#111114]/50 py-14 sm:py-16"
     >
       <div className="container">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mono-label mb-2 text-[#71717A]">Engagement Guarantees</div>
+            <div className="mono-label mb-2 text-[#71717A]">Engineering Guarantees</div>
             <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5] sm:text-2xl">
-              Built for accountable studio delivery.
+              Clear commitments across every engagement.
             </h2>
           </div>
-          <span className="mono-label text-[#71717A]">Standard Across All Tracks</span>
+          <span className="mono-label text-[#71717A]">Zero Agency Overhead</span>
         </div>
 
         <div className="grid divide-y divide-white/[0.08] overflow-hidden rounded-lg border border-white/[0.08] bg-[#09090B] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
@@ -47,6 +48,45 @@ const Guarantees = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Best Fit / Not a Fit Qualification Block */}
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-5">
+            <div className="mono-label mb-3 flex items-center gap-2 text-[#10B981]">
+              <Check size={13} aria-hidden="true" />
+              Best Fit
+            </div>
+            <ul className="space-y-2.5">
+              {clientFit.bestFit.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs leading-5 text-[#A1A1AA]">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-lg border border-white/[0.08] bg-[#09090B] p-5">
+            <div className="mono-label mb-3 flex items-center gap-2 text-[#71717A]">
+              <X size={13} aria-hidden="true" />
+              Not a Fit
+            </div>
+            <ul className="space-y-2.5">
+              {clientFit.notFit.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-xs leading-5 text-[#71717A]">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-600"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

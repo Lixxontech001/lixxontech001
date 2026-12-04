@@ -34,7 +34,7 @@ import { toast } from "sonner";
 
 const step3Schema = z.object({
   name: z.string().trim().min(1, "Enter your name").max(100),
-  email: z.string().trim().email("Enter a valid email address").max(255),
+  email: z.string().trim().email("Enter a valid work email address").max(255),
   companyUrl: z.string().trim().max(255).optional(),
   message: z
     .string()
@@ -127,15 +127,15 @@ const Contact = () => {
   };
 
   const buildBriefPayload = (validData: z.infer<typeof step3Schema>) => {
-    const reqList = form.requirements.length > 0 ? form.requirements.join(", ") : "General Architecture";
+    const reqList = form.requirements.length > 0 ? form.requirements.join(", ") : "Core Architecture";
     const subject = `Technical Scoping · ${form.projectType}`;
     const lines = [
       `System Track: ${form.projectType} (Starting ${selectedService.starting})`,
-      `Key Requirements: ${reqList}`,
+      `Technical Requirements: ${reqList}`,
       `Target Timeline: ${selectedTimeline.label}`,
       `Budget Range: ${form.budget}`,
       `Name: ${validData.name}`,
-      `Email: ${validData.email}`,
+      `Work Email: ${validData.email}`,
     ];
     if (validData.companyUrl) {
       lines.push(`Company / Project URL: ${validData.companyUrl}`);
@@ -220,7 +220,7 @@ const Contact = () => {
           gmailUrl: payload.gmailUrl,
           mailtoUrl: payload.mailtoUrl,
         });
-        toast.error("Direct relay unavailable. Your ready-to-send brief summary is below.");
+        toast.error("Direct relay unavailable. Use the formatted brief options below.");
       } finally {
         setSubmitting(false);
       }
@@ -234,7 +234,7 @@ const Contact = () => {
       gmailUrl: payload.gmailUrl,
       mailtoUrl: payload.mailtoUrl,
     });
-    toast.success("Structured technical brief prepared.");
+    toast.success("Technical brief formatted and ready to dispatch.");
   };
 
   const handleCopyBrief = async () => {
@@ -242,7 +242,7 @@ const Contact = () => {
     try {
       await navigator.clipboard.writeText(submissionResult.plainText);
       setCopied(true);
-      toast.success("Structured brief copied to clipboard.");
+      toast.success("Formatted brief copied to clipboard.");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error("Unable to access clipboard.");
@@ -253,12 +253,12 @@ const Contact = () => {
     <section id="contact" className="section-anchor overflow-x-clip py-16 sm:py-24">
       <div className="container">
         <div className="mb-10 max-w-2xl sm:mb-12">
-          <div className="mono-label mb-3 text-[#71717A]">Technical Scoping &amp; Contact</div>
+          <div className="mono-label mb-3 text-[#71717A]">Scope a Project</div>
           <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
             Scope a system or schedule a technical call.
           </h2>
           <p className="mt-4 text-sm leading-6 text-[#A1A1AA]">
-            Use the three-step scoper to define your system track, technical requirements, and timeline. Every inquiry receives a direct architectural response.
+            Use the three-step scoper to outline your track, system requirements, and timeline. Receive a written architecture and milestone plan within 24 hours.
           </p>
         </div>
 
@@ -325,7 +325,7 @@ const Contact = () => {
             </div>
           </aside>
 
-          {/* Right: Interactive 3-Step Technical Project Scoper */}
+          {/* Right: Interactive 3-Step Project Scoper */}
           <div className="min-w-0 lg:col-span-8">
             {submissionResult ? (
               <div
@@ -337,23 +337,23 @@ const Contact = () => {
                   <Check size={13} aria-hidden="true" />
                   {submissionResult.mode === "web3forms"
                     ? "Brief Received"
-                    : "Ready-to-Send Technical Brief Summary"}
+                    : "Ready-to-Send Technical Brief"}
                 </div>
 
                 <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
                   {submissionResult.mode === "web3forms"
                     ? "Brief received. Expect a technical scope reply within 24 hours."
-                    : "Your technical brief is ready to dispatch."}
+                    : "Ready-to-Send Technical Brief"}
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-[#A1A1AA]">
                   {submissionResult.mode === "web3forms" ? (
                     <>
-                      Your inquiry for <span className="text-[#F4F4F5]">{form.projectType}</span> has been submitted. A copy of your brief is shown below for reference.
+                      Your inquiry for <span className="text-[#F4F4F5]">{form.projectType}</span> has been transmitted. A formatted copy is included below.
                     </>
                   ) : (
                     <>
-                      Choose Gmail Web for instant browser dispatch, copy the structured brief, or open your default mail client addressed to{" "}
+                      Dispatch immediately via Gmail Web, copy the formatted brief below, or launch your default mail app addressed to{" "}
                       <a
                         href={`mailto:${site.email}`}
                         className="text-[#F4F4F5] underline underline-offset-4"
@@ -370,29 +370,29 @@ const Contact = () => {
                 </pre>
 
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={handleCopyBrief}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-zinc-100 px-4 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
-                  >
-                    {copied ? <Check size={14} /> : <Copy size={14} />}
-                    {copied ? "Copied Brief" : "Copy Structured Brief"}
-                  </button>
                   <a
                     href={submissionResult.gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/[0.12] bg-[#09090B] px-4 text-xs font-medium text-[#60A5FA] transition-colors hover:border-white/[0.24] hover:text-[#F4F4F5]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-zinc-100 px-4 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
                   >
                     <ExternalLink size={14} aria-hidden="true" />
                     Open in Gmail Web
                   </a>
-                  <a
-                    href={submissionResult.mailtoUrl}
+                  <button
+                    type="button"
+                    onClick={handleCopyBrief}
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/[0.12] bg-[#09090B] px-4 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.24]"
                   >
+                    {copied ? <Check size={14} className="text-[#10B981]" /> : <Copy size={14} />}
+                    {copied ? "Copied Brief" : "Copy Formatted Brief"}
+                  </button>
+                  <a
+                    href={submissionResult.mailtoUrl}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/[0.12] bg-[#09090B] px-4 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/[0.24] hover:text-[#F4F4F5]"
+                  >
                     <Mail size={14} aria-hidden="true" />
-                    Open Mail App
+                    Open Default Mail App
                   </a>
                   <button
                     type="button"
@@ -409,13 +409,13 @@ const Contact = () => {
               </div>
             ) : (
               <div className="rounded-lg border border-white/[0.08] bg-[#111114] p-5 sm:p-7">
-                {/* Step Indicators & Quick Toggle */}
+                {/* Step Indicators & 1-Click Direct Toggle */}
                 <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2" aria-label="Scoper steps">
                     {[
-                      { num: 1 as const, label: "System Track" },
-                      { num: 2 as const, label: "Scope & Timeline" },
-                      { num: 3 as const, label: "Brief & Dispatch" },
+                      { num: 1 as const, label: "Select Track" },
+                      { num: 2 as const, label: "Technical Scope & Timeline" },
+                      { num: 3 as const, label: "Brief & Send" },
                     ].map((item) => {
                       const active = step === item.num;
                       const done = step > item.num;
@@ -447,7 +447,7 @@ const Contact = () => {
                       className="inline-flex min-h-[36px] items-center gap-1.5 self-start font-mono text-[11px] text-[#A1A1AA] transition-colors hover:text-[#60A5FA] sm:self-auto"
                     >
                       <Zap size={12} aria-hidden="true" />
-                      Jump to quick message
+                      Skip to Direct Message
                     </button>
                   ) : (
                     <button
@@ -456,18 +456,18 @@ const Contact = () => {
                       className="inline-flex min-h-[36px] items-center gap-1.5 self-start font-mono text-[11px] text-[#A1A1AA] transition-colors hover:text-[#F4F4F5] sm:self-auto"
                     >
                       <ArrowLeft size={12} aria-hidden="true" />
-                      Review scoping options
+                      Back to Track Scoper
                     </button>
                   )}
                 </div>
 
-                {/* STEP 1: System Track */}
+                {/* STEP 1: Select Track */}
                 {step === 1 && (
                   <div className="mt-6 space-y-5">
                     <div>
-                      <div className="mono-label text-[#71717A]">Step 01 · Select System Track</div>
+                      <div className="mono-label text-[#71717A]">Step 01 · Select Track</div>
                       <p className="mt-1 text-sm text-[#A1A1AA]">
-                        Choose the engineering capability track closest to what you need built or stabilized.
+                        Choose the capability track aligned with what your team needs built or stabilized.
                       </p>
                     </div>
 
@@ -496,7 +496,7 @@ const Contact = () => {
                                 </span>
                               </div>
                               <p className="mt-1 text-xs leading-5 text-[#A1A1AA]">
-                                {service.description}
+                                {service.outcome}
                               </p>
                             </div>
                             <div className="flex shrink-0 items-center justify-between gap-3 sm:flex-col sm:items-end">
@@ -525,14 +525,14 @@ const Contact = () => {
                         onClick={() => setStep(2)}
                         className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-zinc-100 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white sm:w-auto"
                       >
-                        Next: Scope &amp; Timeline
+                        Next: Technical Scope &amp; Timeline
                         <ArrowRight size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* STEP 2: Scope & Timeline */}
+                {/* STEP 2: Technical Scope & Timeline */}
                 {step === 2 && (
                   <div className="mt-6 space-y-6">
                     <div>
@@ -620,12 +620,10 @@ const Contact = () => {
                       </div>
                     </div>
 
-                    {/* Dynamic Indicative Engagement Profile */}
+                    {/* Live Engagement Profile Card */}
                     <div className="rounded-lg border border-white/[0.1] bg-[#141418] p-4 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-                        <span className="mono-label text-[#60A5FA]">
-                          Indicative Engagement Profile
-                        </span>
+                        <span className="mono-label text-[#60A5FA]">Engagement Profile</span>
                         <span className="font-mono text-[11px] text-[#10B981]">
                           Written technical scope within 24 hours
                         </span>
@@ -651,12 +649,12 @@ const Contact = () => {
                         </div>
                         <div>
                           <dt className="mono-label text-[10px] text-[#71717A]">
-                            Selected Capabilities
+                            Selected Modules
                           </dt>
                           <dd className="mt-1 text-[#A1A1AA]">
                             {form.requirements.length > 0
                               ? form.requirements.join(" · ")
-                              : "Core system scoping"}
+                              : "Core system architecture"}
                           </dd>
                         </div>
                       </dl>
@@ -676,14 +674,14 @@ const Contact = () => {
                         onClick={() => setStep(3)}
                         className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-zinc-100 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-white"
                       >
-                        Next: Brief &amp; Dispatch
+                        Next: Brief &amp; Send
                         <ArrowRight size={15} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* STEP 3: Brief & Dispatch */}
+                {/* STEP 3: Brief & Send */}
                 {step === 3 && (
                   <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-white/[0.08] bg-[#141418] px-3.5 py-2.5 text-xs">
@@ -737,7 +735,7 @@ const Contact = () => {
                           htmlFor="contact-email"
                           className="mono-label mb-2 block text-[#A1A1AA]"
                         >
-                          Email
+                          Work Email
                         </label>
                         <Input
                           id="contact-email"
@@ -767,7 +765,7 @@ const Contact = () => {
                         htmlFor="contact-company-url"
                         className="mono-label mb-2 block text-[#A1A1AA]"
                       >
-                        Company / Project URL (Optional)
+                        Company / Project URL (optional)
                       </label>
                       <Input
                         id="contact-company-url"
@@ -791,7 +789,7 @@ const Contact = () => {
                         id="contact-message"
                         value={form.message}
                         onChange={(event) => updateField("message", event.target.value)}
-                        placeholder="Describe the workflow, API requirements, current stack, or target launch window..."
+                        placeholder="Describe your product workflow, API bottlenecks, current codebase, or launch target..."
                         maxLength={2000}
                         rows={4}
                         aria-invalid={Boolean(errors.message)}
@@ -827,11 +825,11 @@ const Contact = () => {
                         {submitting ? (
                           <>
                             <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-                            Dispatching Brief...
+                            Sending Brief...
                           </>
                         ) : (
                           <>
-                            Prepare &amp; Send Technical Brief
+                            Submit Technical Brief
                             <ArrowRight size={15} aria-hidden="true" />
                           </>
                         )}

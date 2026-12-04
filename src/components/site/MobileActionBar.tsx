@@ -67,7 +67,7 @@ const MobileActionBar = () => {
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/[0.12] bg-[#111114] px-3 text-xs font-medium text-[#F4F4F5] transition-colors hover:border-white/[0.24]"
             >
               <Layers size={14} className="text-[#A1A1AA]" aria-hidden="true" />
-              Systems
+              View Systems
             </a>
             <a
               href="#contact"

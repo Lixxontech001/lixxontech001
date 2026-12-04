@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ExternalLink, GitBranch, Github } from "lucide-react";
 import { projects, type BlueprintNode, type Project } from "@/content/site";
@@ -86,6 +86,19 @@ const Projects = () => {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
 
+  useEffect(() => {
+    const handleOpenDossier = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      const found = projects.find((p) => p.slug === customEvent.detail);
+      if (found) {
+        setActive(found);
+        setOpen(true);
+      }
+    };
+    window.addEventListener("lixxon:open-dossier", handleOpenDossier);
+    return () => window.removeEventListener("lixxon:open-dossier", handleOpenDossier);
+  }, []);
+
   const inspect = (project: Project) => {
     setActive(project);
     setOpen(true);
@@ -105,7 +118,7 @@ const Projects = () => {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-[#A1A1AA]">
-            Full-stack platforms, internal tools, and backend systems designed from schema to deployment. Click any system to open its technical dossier.
+            Production platforms, settlement engines, internal control planes, and security automation tools. Open any system to inspect its 3-tab technical dossier.
           </p>
         </div>
 

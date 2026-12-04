@@ -1,9 +1,24 @@
+import { useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
-import { engineeringStandards, technicalStack } from "@/content/site";
+import { AlertTriangle, ShieldCheck } from "lucide-react";
+import {
+  architectureComparison,
+  engineeringStandards,
+  technicalStack,
+} from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const WhyMe = () => {
   const reduced = useReducedMotion();
+  const [mode, setMode] = useState<"fragile" | "standard">("standard");
+  const activeComparison = architectureComparison[mode];
+
+  const handleCardPointerMove = (event: MouseEvent<HTMLElement>) => {
+    if (reduced) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  };
 
   return (
     <section
@@ -13,17 +28,83 @@ const WhyMe = () => {
       <div className="container">
         <div className="mb-10 grid gap-4 sm:mb-12 md:grid-cols-[1fr_0.75fr] md:items-end">
           <div>
-            <div className="mono-label mb-3 text-[#71717A]">Engineering Standards</div>
+            <div className="mono-label mb-3 text-[#71717A]">Architecture Matrix</div>
             <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
               Built for maintainability, not demo day.
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-[#A1A1AA]">
-            Four non-negotiable engineering principles that keep systems reliable under load, auditable in production, and straightforward for the next engineer to own.
+            Four non-negotiable engineering principles that keep systems reliable under load, auditable in production, and straightforward for your team to own.
           </p>
         </div>
 
-        {/* 2x2 Bento Engineering Matrix */}
+        {/* Interactive Fragile Build vs. Lixxon Standard Architecture Switcher */}
+        <div className="mb-8 overflow-hidden rounded-lg border border-white/[0.08] bg-[#111114]">
+          <div className="flex flex-col gap-3 border-b border-white/[0.08] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div>
+              <div className="mono-label text-[#71717A]">Architecture Comparison</div>
+              <div className="mt-1 text-sm font-semibold text-[#F4F4F5]">
+                Compare prototype fragility against production infrastructure
+              </div>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Architecture mode comparison"
+              className="grid grid-cols-1 gap-1.5 rounded-md border border-white/[0.08] bg-[#09090B] p-1 sm:inline-flex sm:grid-cols-2"
+            >
+              <button
+                type="button"
+                aria-pressed={mode === "fragile"}
+                onClick={() => setMode("fragile")}
+                className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                  mode === "fragile"
+                    ? "bg-amber-500/15 text-amber-300"
+                    : "text-[#71717A] hover:text-[#F4F4F5]"
+                }`}
+              >
+                <AlertTriangle size={12} aria-hidden="true" />
+                Fragile MVP / Spreadsheet Ops
+              </button>
+              <button
+                type="button"
+                aria-pressed={mode === "standard"}
+                onClick={() => setMode("standard")}
+                className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                  mode === "standard"
+                    ? "bg-[#3B82F6]/15 text-[#60A5FA]"
+                    : "text-[#71717A] hover:text-[#F4F4F5]"
+                }`}
+              >
+                <ShieldCheck size={12} aria-hidden="true" />
+                Lixxon Production Standard
+              </button>
+            </div>
+          </div>
+
+          <div className="divide-y divide-white/[0.08]">
+            {activeComparison.rows.map((row) => (
+              <div
+                key={row.area}
+                className="flex flex-col justify-between gap-2 px-4 py-4 sm:grid sm:grid-cols-[220px_1fr_auto] sm:items-center sm:gap-6 sm:px-6"
+              >
+                <div className="mono-label text-[#71717A]">{row.area}</div>
+                <div className="text-sm font-medium text-[#F4F4F5]">{row.detail}</div>
+                <span
+                  className={`inline-flex w-fit items-center rounded border px-2 py-0.5 font-mono text-[10px] ${
+                    mode === "standard"
+                      ? "border-[#10B981]/30 bg-[#10B981]/10 text-[#10B981]"
+                      : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                  }`}
+                >
+                  {activeComparison.badge}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 2x2 Bento Engineering Matrix with Desktop Spotlight */}
         <div className="grid gap-4 sm:grid-cols-2">
           {engineeringStandards.map((item, index) => (
             <motion.article
@@ -36,9 +117,18 @@ const WhyMe = () => {
                 delay: reduced ? 0 : index * 0.04,
                 ease: "easeOut",
               }}
-              className="card-hover flex flex-col justify-between rounded-lg border border-white/[0.08] bg-[#111114] p-5 sm:p-7"
+              onMouseMove={handleCardPointerMove}
+              className="card-hover group relative flex flex-col justify-between overflow-hidden rounded-lg border border-white/[0.08] bg-[#111114] p-5 sm:p-7"
             >
-              <div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:block"
+                style={{
+                  background:
+                    "radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgba(59, 130, 246, 0.1), transparent 70%)",
+                }}
+              />
+              <div className="relative">
                 <div className="mb-5 flex items-center justify-between sm:mb-6">
                   <span className="mono-label text-[#71717A]">STANDARD {item.number}</span>
                   <span className="h-px w-8 bg-white/[0.1]" aria-hidden="true" />

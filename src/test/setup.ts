@@ -43,3 +43,7 @@ if (typeof window.ResizeObserver === "undefined") {
     },
   });
 }
+
+if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}

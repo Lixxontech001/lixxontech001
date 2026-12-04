@@ -1,4 +1,5 @@
 import Navbar from "@/components/site/Navbar";
+import CommandMenu from "@/components/site/CommandMenu";
 import Hero from "@/components/site/Hero";
 import WhyMe from "@/components/site/WhyMe";
 import Services from "@/components/site/Services";
@@ -22,6 +23,7 @@ const Index = () => (
       Skip to content
     </a>
     <Navbar />
+    <CommandMenu />
     <main id="main" className="min-h-screen overflow-x-clip bg-[#09090B]">
       <Hero />
       <WhyMe />

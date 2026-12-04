@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Search, X } from "lucide-react";
 import { site } from "@/content/site";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
@@ -24,6 +24,11 @@ const Navbar = () => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
+
+  const openCommandPalette = () => {
+    setOpen(false);
+    window.dispatchEvent(new CustomEvent("lixxon:open-command"));
+  };
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b border-white/[0.08] bg-[#09090B]/80 backdrop-blur-md">
@@ -56,11 +61,21 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-4 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command menu (Cmd+K or Ctrl+K)"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#111114] px-2.5 font-mono text-[11px] text-[#A1A1AA] transition-colors duration-150 hover:border-white/[0.2] hover:text-[#F4F4F5]"
+          >
+            <Search size={12} aria-hidden="true" />
+            <span>⌘K</span>
+          </button>
+
           <a
             href={site.cv}
             download
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#A1A1AA] transition-colors duration-150 hover:text-[#F4F4F5]"
+            className="inline-flex items-center gap-1.5 px-1 text-[13px] font-medium text-[#A1A1AA] transition-colors duration-150 hover:text-[#F4F4F5]"
           >
             <Download size={14} aria-hidden="true" />
             CV
@@ -73,16 +88,27 @@ const Navbar = () => {
           </a>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.08] bg-[#111114] text-[#F4F4F5] transition-colors hover:border-white/[0.18] md:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Open command menu"
+            className="inline-flex h-11 items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#111114] px-3 font-mono text-[11px] text-[#A1A1AA] transition-colors hover:border-white/[0.18] hover:text-[#F4F4F5]"
+          >
+            <Search size={13} aria-hidden="true" />
+            <span>⌘K</span>
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.08] bg-[#111114] text-[#F4F4F5] transition-colors hover:border-white/[0.18]"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
